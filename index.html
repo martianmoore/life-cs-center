@@ -195,13 +195,13 @@
                                 <h1 class="font-serif text-base sm:text-lg font-bold tracking-wide text-deepTeal">
                                     人生客服中心
                                 </h1>
-                                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-deepTealLight text-deepTeal font-medium border border-deepTeal/15">
+                                <span id="agent-badge" class="font-mono text-[11px] px-2 py-0.5 rounded bg-deepTealLight text-deepTeal font-medium border border-deepTeal/15">
                                     客服編號 #042
                                 </span>
                             </div>
                             <p class="text-[11px] sm:text-xs text-inkMuted flex items-center gap-1.5 mt-0.5">
-                                <span class="inline-block w-1.5 h-1.5 rounded-full bg-warmAmber"></span>
-                                <span>深夜值班中，0人排隊</span>
+                                <span class="inline-block w-1.5 h-1.5 rounded-full bg-warmAmber animate-pulse"></span>
+                                <span id="visitor-status-text">深夜值班中，1 人在線</span>
                             </p>
                         </div>
                     </div>
@@ -396,7 +396,7 @@
 
                 <!-- 正在輸入中提示條 -->
                 <div id="typing-indicator" class="hidden px-5 py-2 bg-[#FCFBF8] border-t border-khakiBorder/40 text-xs text-inkMuted flex items-center gap-2">
-                    <span class="font-mono text-deepTeal font-medium">#042</span>
+                    <span id="typing-agent-no" class="font-mono text-deepTeal font-medium">#042</span>
                     <span>值班人員正在輸入中</span>
                     <span class="inline-flex gap-1">
                         <span class="w-1.5 h-1.5 rounded-full bg-warmAmber typing-dot"></span>
@@ -792,7 +792,7 @@
                     </div>
                     <div class="flex justify-between">
                         <span class="text-inkMuted">值班人員：</span>
-                        <span class="font-mono text-ink">客服編號 #042</span>
+                        <span id="closing-agent-no" class="font-mono text-ink">客服編號 #042</span>
                     </div>
                     <div class="flex justify-between">
                         <span class="text-inkMuted">處理結果：</span>
@@ -1002,7 +1002,23 @@
         /* =====================================================================
            2. 初始化與工具函式
            ===================================================================== */
+        // 本次開啟頁面隨機產生的客服編號（三位數，001–999）
+        const AGENT_NO = String(Math.floor(1 + Math.random() * 999)).padStart(3, '0');
+
+        function applyAgentNo() {
+            // Header badge
+            const badge = document.getElementById('agent-badge');
+            if (badge) badge.textContent = `客服編號 #${AGENT_NO}`;
+            // typing indicator
+            const typingNo = document.getElementById('typing-agent-no');
+            if (typingNo) typingNo.textContent = `#${AGENT_NO}`;
+            // 結案小卡
+            const closingAgent = document.getElementById('closing-agent-no');
+            if (closingAgent) closingAgent.textContent = `客服編號 #${AGENT_NO}`;
+        }
+
         function initApp() {
+            applyAgentNo();
             generateNewTicketSerial();
             renderInitialWelcome();
             initPantryWall();
@@ -1133,11 +1149,11 @@
 
             wrapper.innerHTML = `
                 <div class="w-8 h-8 rounded-xl bg-warmAmberLight border border-warmAmber/30 flex items-center justify-center text-[#9E4E2E] font-mono text-xs font-bold shrink-0 mt-0.5">
-                    #042
+                    #${AGENT_NO}
                 </div>
                 <div class="flex flex-col items-start max-w-[85%] sm:max-w-[78%]">
                     <div class="rounded-2xl rounded-tl-xs bg-paper border border-khakiBorder px-4 py-3 text-sm text-ink leading-relaxed shadow-2xs whitespace-pre-wrap break-words agent-msg-body"></div>
-                    <span class="font-mono text-[10px] text-inkMuted mt-1 ml-1">值班人員 #042 · ${getFormattedTimeNow()}</span>
+                    <span class="font-mono text-[10px] text-inkMuted mt-1 ml-1">值班人員 #${AGENT_NO} · ${getFormattedTimeNow()}</span>
                 </div>
             `;
             wrapper.querySelector('.agent-msg-body').textContent = text;
@@ -1427,12 +1443,14 @@
             const colors = ['bg-noteYellow', 'bg-noteGreen', 'bg-noteBlue', 'bg-notePeach'];
             const rotates = ['-rotate-1', 'rotate-1'];
 
+            const nowTs = new Date();
             const newNote = {
                 id: 'note-' + Date.now(),
                 alias: randomAliases[Math.floor(Math.random() * randomAliases.length)],
                 tag: selectedPostTag,
                 content: content,
                 time: '剛剛',
+                timestamp: nowTs.toISOString(),
                 color: colors[Math.floor(Math.random() * colors.length)],
                 rotate: rotates[Math.floor(Math.random() * rotates.length)],
                 reactions: { tea: 1, pat: 0, lie: 0 }
@@ -1486,7 +1504,7 @@
                 const pinHTML = `
                     <div class="flex items-center justify-between gap-2 mb-3">
                         <span class="font-mono text-xs font-semibold text-deepTeal truncate">${escapeHTML(note.alias)}</span>
-                        <span class="font-mono text-[10px] text-inkMuted shrink-0">${escapeHTML(note.time)}</span>
+                        <span class="font-mono text-[10px] text-inkMuted shrink-0">${formatNoteTime(note)}</span>
                     </div>
                 `;
 
@@ -1537,6 +1555,23 @@
                 `;
                 grid.appendChild(card);
             });
+        }
+
+        function formatNoteTime(note) {
+            if (!note.timestamp) return escapeHTML(note.time || '');
+            const ts = new Date(note.timestamp);
+            const pad = n => String(n).padStart(2, '0');
+            const now = new Date();
+            const diffMs = now - ts;
+            const diffMins = Math.floor(diffMs / 60000);
+            const timeStr = `${pad(ts.getHours())}:${pad(ts.getMinutes())}`;
+            if (diffMins < 1) return '剛剛 ' + timeStr;
+            const isSameDay = ts.toDateString() === now.toDateString();
+            if (isSameDay) return timeStr;
+            const yesterday = new Date(now);
+            yesterday.setDate(yesterday.getDate() - 1);
+            if (ts.toDateString() === yesterday.toDateString()) return `昨天 ${timeStr}`;
+            return `${ts.getMonth() + 1}/${ts.getDate()} ${timeStr}`;
         }
 
         function escapeHTML(str) {
@@ -1805,7 +1840,56 @@
             if (e.target === this) closeClosingSummaryModal();
         });
 
-        window.addEventListener('DOMContentLoaded', initApp);
+        /* =====================================================================
+           訪客在線人數追蹤（使用 artifact db 心跳機制）
+           每位訪客每20秒更新一次心跳，40秒未更新視為離線
+           ===================================================================== */
+        const VISITOR_ID = 'v_' + Math.random().toString(36).slice(2, 10);
+        const VISITOR_TTL = 40000; // 40秒無心跳視為離線
+        let visitorHeartbeatTimer = null;
+        let dbHandle = null;
+
+        async function initVisitorTracking() {
+            try {
+                dbHandle = await claude.use('db');
+                if (!dbHandle) return;
+                // 訂閱 visitors 集合，即時反映人數變化
+                dbHandle.collection('visitors').onSnapshot(snap => {
+                    const now = Date.now();
+                    let count = 0;
+                    snap.forEach(docSnap => {
+                        const d = docSnap.data();
+                        if (d && d.ts && (now - d.ts) < VISITOR_TTL) count++;
+                    });
+                    count = Math.max(1, count);
+                    const el = document.getElementById('visitor-status-text');
+                    if (el) {
+                        el.textContent = count === 1
+                            ? '深夜值班中，1 人在線'
+                            : `深夜值班中，${count} 人在線排隊`;
+                    }
+                });
+                // 立即寫入心跳
+                await doHeartbeat();
+                visitorHeartbeatTimer = setInterval(doHeartbeat, 20000);
+                window.addEventListener('beforeunload', () => {
+                    clearInterval(visitorHeartbeatTimer);
+                    try { dbHandle.collection('visitors').doc(VISITOR_ID).delete(); } catch(e) {}
+                });
+            } catch(e) {}
+        }
+
+        async function doHeartbeat() {
+            if (!dbHandle) return;
+            try {
+                await dbHandle.collection('visitors').doc(VISITOR_ID).set({ ts: Date.now() });
+            } catch(e) {}
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initApp();
+            initVisitorTracking();
+        });
     </script>
 </body>
 </html>
