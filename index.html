@@ -452,10 +452,10 @@
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="text-lg">📌</span>
-                            <h2 class="font-serif text-lg sm:text-xl font-bold text-deepTeal">茶水間・匿名留言布告欄</h2>
+                            <h2 class="font-serif text-lg sm:text-xl font-bold text-deepTeal">茶水間・匿名留言</h2>
                         </div>
                         <p class="text-xs text-inkMuted mt-1">
-                            總機隔壁的熱水壺永遠開著。這裡不評分、不說教，你可以匿名吐口氣，或給路過的人遞杯熱茶。
+                            跟你公司的茶水間一樣，可以躲在這裡好好喘一口氣或者聽聽他人的八卦
                         </p>
                     </div>
                     <div class="font-mono text-xs px-3 py-1.5 rounded-lg bg-paperSub border border-khakiBorder text-inkMuted self-start sm:self-center">
@@ -466,8 +466,7 @@
                 <!-- 張貼匿名紙條表單 -->
                 <form onsubmit="handlePostNote(event)" class="space-y-3.5 bg-paperSub/60 p-4 rounded-xl border border-khakiBorder/80">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span class="text-xs font-bold text-ink">✍️ 寫一張匿名便利貼掛上牆</span>
-                        <span class="font-mono text-[11px] text-inkMuted">系統將自動配發匿名代號並保存於本機</span>
+                        <span class="text-xs font-bold text-ink">✍️ 寫一張匿名便利貼</span>
                     </div>
 
                     <!-- 心情標籤選擇 -->
@@ -475,13 +474,13 @@
                         <button type="button" data-tag="#純吐苦水" class="note-tag-btn px-3 py-1 rounded-full text-xs font-medium bg-deepTeal text-paper border border-deepTeal transition-all">
                             #純吐苦水
                         </button>
-                        <button type="button" data-tag="#今日躺平宣言" class="note-tag-btn px-3 py-1 rounded-full text-xs font-medium bg-paper text-ink border border-khakiBorder hover:border-deepTeal transition-all">
+                        <button type="button" data-tag="#躺平宣言" class="note-tag-btn px-3 py-1 rounded-full text-xs font-medium bg-paper text-ink border border-khakiBorder hover:border-deepTeal transition-all">
                             #今日躺平宣言
                         </button>
-                        <button type="button" data-tag="#微光打氣" class="note-tag-btn px-3 py-1 rounded-full text-xs font-medium bg-paper text-ink border border-khakiBorder hover:border-deepTeal transition-all">
+                        <button type="button" data-tag="#精神打氣" class="note-tag-btn px-3 py-1 rounded-full text-xs font-medium bg-paper text-ink border border-khakiBorder hover:border-deepTeal transition-all">
                             #微光打氣
                         </button>
-                        <button type="button" data-tag="#路過留個言" class="note-tag-btn px-3 py-1 rounded-full text-xs font-medium bg-paper text-ink border border-khakiBorder hover:border-deepTeal transition-all">
+                        <button type="button" data-tag="#路過看看" class="note-tag-btn px-3 py-1 rounded-full text-xs font-medium bg-paper text-ink border border-khakiBorder hover:border-deepTeal transition-all">
                             #路過留個言
                         </button>
                     </div>
@@ -491,11 +490,10 @@
                             id="new-note-input" 
                             rows="2" 
                             maxlength="140"
-                            placeholder="寫下今天不想忍耐的碎念、小小的喘息，或留給陌生人的一句暖話（限 140 字）…"
+                            placeholder="留下你的碎念或給陌生人的一句話（限 140 字）"
                             class="flex-1 rounded-xl bg-paper border border-khakiBorder focus:border-deepTeal focus:bg-white focus:outline-none p-3 text-sm text-ink placeholder-inkMuted/70 resize-none"
                         ></textarea>
                         <button type="submit" class="px-5 py-3 rounded-xl bg-warmAmber hover:bg-[#C6704A] text-white text-xs sm:text-sm font-medium shadow-xs transition-all active:scale-95 shrink-0 flex items-center justify-center gap-1.5">
-                            <span>📌</span>
                             <span>貼上布告欄</span>
                         </button>
                     </div>
@@ -538,7 +536,7 @@
                 24H人生客服中心｜本服務純屬文字陪伴與心情抒發，無任何醫療或專業心理諮商效用
             </p>
             <p class="text-[11px] text-inkMuted leading-relaxed">
-                若您正面臨難以獨自承受的心理重擔或情緒危機，請隨時尋求專業醫療與心理諮商協助（台灣衛福部 24 小時安心專線：1925）。
+                若您正面臨難以獨自承受的心理重擔或情緒危機，請隨時尋求專業醫療與心理諮商協助（台灣衛福部 24 小時安心專線：1925）
             </p>
         </div>
     </footer>
