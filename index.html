@@ -114,16 +114,16 @@
         }
 
         /* 便利貼微傾角與懸停效果 */
-        .sticky-note {
+        .cs-note {
             transition: transform 0.22s ease, box-shadow 0.22s ease;
             box-shadow: 0 4px 12px -2px rgba(47, 45, 43, 0.07), 0 1px 3px rgba(47, 45, 43, 0.05);
         }
-        .sticky-note:hover {
+        .cs-note:hover {
             transform: translateY(-3px) rotate(0deg) !important;
             box-shadow: 0 12px 24px -6px rgba(30, 67, 76, 0.12);
         }
 
-        .sticky-note { --tw-rotate: 0deg !important; }
+        .cs-note { --tw-rotate: 0deg !important; }
         .agent-msg-body { font-family: "Noto Sans TC", sans-serif; font-size: 15px; line-height: 1.75; }
         button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid #EE6A55; outline-offset: 2px; }
         @media (max-width: 640px) { textarea, input { font-size: 16px !important; } }
@@ -2022,7 +2022,7 @@
 
             filtered.forEach(note => {
                 const card = document.createElement('article');
-                card.className = `sticky-note ${note.color} rounded-3xl p-5 border border-black/[0.04] flex flex-col justify-between relative`;
+                card.className = `cs-note ${note.color} rounded-3xl p-5 border border-black/[0.04] flex flex-col justify-between relative`;
 
                 // 頂部圖釘裝飾 SVG
                 const pinHTML = `
