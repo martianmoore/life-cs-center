@@ -9,33 +9,33 @@
     <!-- 引入 Google Fonts: Noto Sans TC、Noto Serif TC 與等寬字體 JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
     
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        deskBg: '#EFECE6',          // 暖米白紙感底色
-                        paper: '#FAF8F5',           // 奶油白紙張
-                        paperSub: '#F3EFEA',        // 次要紙卡底色
-                        khakiBorder: '#DCD5C9',     // 復古卡其邊框
-                        deepTeal: '#1E434C',        // 深海藍綠（深夜總機主色）
-                        deepTealLight: '#E4ECEE',   // 深海藍綠淺底
-                        deepTealHover: '#153239',
-                        warmAmber: '#D9825B',       // 暖橘燈光色
-                        warmAmberLight: '#F9EBE4',
-                        ink: '#2F2D2B',             // 復古油墨深灰字
-                        inkMuted: '#6E6963',        // 輔助說明灰字
-                        stampRed: '#C84B31',        // 核准印章紅
-                        noteYellow: '#FBF6E3',      // 便利貼暖黃
-                        noteGreen: '#EAF2EE',       // 便利貼鼠尾草綠
-                        noteBlue: '#EBF1F5',        // 便利貼霧藍
-                        notePeach: '#FAEDE8'        // 便利貼蜜桃橘
+                        deskBg: '#F4F2F7',          // 暖米白紙感底色
+                        paper: '#FFFFFF',           // 奶油白紙張
+                        paperSub: '#F3F0F7',        // 次要紙卡底色
+                        khakiBorder: '#E5E0EC',     // 復古卡其邊框
+                        deepTeal: '#2D2443',        // 深海藍綠（深夜總機主色）
+                        deepTealLight: '#ECE8F4',   // 深海藍綠淺底
+                        deepTealHover: '#1F1831',
+                        warmAmber: '#EE6A55',       // 暖橘燈光色
+                        warmAmberLight: '#FDECE8',
+                        ink: '#211D2A',             // 復古油墨深灰字
+                        inkMuted: '#6C6579',        // 輔助說明灰字
+                        stampRed: '#D3433A',        // 核准印章紅
+                        noteYellow: '#FFF5D9',      // 便利貼暖黃
+                        noteGreen: '#E5F3EA',       // 便利貼鼠尾草綠
+                        noteBlue: '#E6EDFA',        // 便利貼霧藍
+                        notePeach: '#FDE7E2'        // 便利貼蜜桃橘
                     },
                     fontFamily: {
                         sans: ['"Noto Sans TC"', 'sans-serif'],
-                        serif: ['"Noto Serif TC"', 'serif'],
+                        serif: ['"Noto Sans TC"', 'sans-serif'],
                         mono: ['"JetBrains Mono"', 'monospace'],
                     }
                 }
@@ -46,13 +46,8 @@
     <style>
         /* 細膩紙張微紋理背景 */
         body {
-            background-color: #EFECE6;
-            background-image: 
-                radial-gradient(rgba(30, 67, 76, 0.06) 0.85px, transparent 0.85px),
-                radial-gradient(rgba(217, 130, 91, 0.05) 0.85px, #EFECE6 0.85px);
-            background-size: 24px 24px;
-            background-position: 0 0, 12px 12px;
-            color: #2F2D2B;
+            background: #F4F2F7;
+            color: #211D2A;
             font-family: 'Noto Sans TC', sans-serif;
             overflow-x: hidden;
             -webkit-tap-highlight-color: transparent;
@@ -60,14 +55,14 @@
 
         /* 復古紙張卡片陰影 */
         .paper-card {
-            background-color: #FAF8F5;
-            border: 1px solid #DCD5C9;
-            box-shadow: 0 10px 28px -10px rgba(30, 67, 76, 0.08), 0 2px 6px rgba(47, 45, 43, 0.04);
+            background-color: #FFFFFF;
+            border: 1px solid #ECE8F2;
+            box-shadow: 0 1px 2px rgba(33, 29, 42, 0.04), 0 12px 32px -16px rgba(45, 36, 67, 0.14);
         }
 
         /* 虛線票券分隔線 */
         .ticket-perforation {
-            border-top: 1.5px dashed #CFC8BC;
+            border-top: 1.5px dashed #DAD4E4;
             position: relative;
         }
         .ticket-perforation::before,
@@ -78,8 +73,8 @@
             width: 16px;
             height: 16px;
             border-radius: 50%;
-            background-color: #EFECE6;
-            border: 1px solid #DCD5C9;
+            background-color: #F4F2F7;
+            border: 1px solid #E5E0EC;
         }
         .ticket-perforation::before {
             left: -25px;
@@ -159,6 +154,97 @@
             box-shadow: 0 12px 24px -6px rgba(30, 67, 76, 0.12);
         }
 
+        .sticky-note { --tw-rotate: 0deg !important; }
+        .agent-msg-body { font-family: "Noto Sans TC", sans-serif; font-size: 15px; line-height: 1.75; }
+        button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid #EE6A55; outline-offset: 2px; }
+        @media (max-width: 640px) { textarea, input { font-size: 16px !important; } }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+
+        /* ===== 找方向：引導式三步驟 ===== */
+        .g-card { padding: clamp(20px, 4vw, 40px); max-width: 760px; margin: 0 auto; }
+        .g-steps { display: flex; gap: 6px; list-style: none; margin: 0 0 28px; padding: 0; }
+        .g-steps li { flex: 1; display: flex; align-items: center; gap: 8px; font-size: 13px; color: #6C6579; padding-top: 10px; border-top: 3px solid #E5E0EC; }
+        .g-steps li b { width: 22px; height: 22px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 12px; background: #F3F0F7; color: #6C6579; flex: none; }
+        .g-steps li.on { color: #2D2443; font-weight: 600; border-top-color: #EE6A55; }
+        .g-steps li.on b { background: #EE6A55; color: #fff; }
+        .g-steps li.done { border-top-color: #2D2443; }
+        .g-steps li.done b { background: #2D2443; color: #fff; }
+        .g-title { font-size: clamp(22px, 3.2vw, 28px); line-height: 1.3; font-weight: 700; color: #211D2A; margin: 0; text-wrap: balance; }
+        .g-lead { color: #6C6579; font-size: 15px; margin: 8px 0 22px; }
+        .g-options { display: grid; gap: 12px; }
+        .g-opt { text-align: left; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 16px; padding: 18px 20px; border-radius: 20px; border: 1px solid #E5E0EC; background: #fff; transition: border-color .2s, background .2s, transform .2s; min-height: 44px; }
+        .g-opt:hover { border-color: #2D2443; background: #F7F5FA; transform: translateY(-1px); }
+        .g-opt strong { font-size: 17px; color: #211D2A; }
+        .g-opt span { grid-column: 1; font-size: 13.5px; color: #6C6579; }
+        .g-opt i { grid-row: 1 / span 2; grid-column: 2; font-style: normal; font-size: 13px; color: #fff; background: #2D2443; border-radius: 999px; padding: 6px 12px; white-space: nowrap; }
+        .g-quiz-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+        .g-chip { font-size: 12.5px; color: #2D2443; background: #ECE8F4; padding: 4px 12px; border-radius: 999px; }
+        .g-count { font-size: 13px; color: #6C6579; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .g-bar { height: 6px; background: #F3F0F7; border-radius: 999px; overflow: hidden; margin-bottom: 26px; }
+        .g-bar i { display: block; height: 100%; background: #EE6A55; border-radius: 999px; transition: width .35s ease; }
+        .g-hint { font-size: 13px; color: #6C6579; margin: 0 0 6px; }
+        .g-q { min-height: 2.6em; }
+        .g-answers { display: grid; gap: 10px; margin: 22px 0 18px; }
+        .g-ans { text-align: left; padding: 14px 18px; min-height: 48px; border-radius: 16px; border: 1px solid #E5E0EC; background: #fff; font-size: 15.5px; color: #211D2A; transition: all .18s; }
+        .g-ans:hover { border-color: #2D2443; background: #F7F5FA; }
+        .g-ans.picked { border-color: #2D2443; background: #2D2443; color: #fff; }
+        .g-answers.row { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
+        .g-answers.row .g-ans { text-align: center; }
+        .g-link { font-size: 14px; color: #6C6579; padding: 8px 0; min-height: 44px; }
+        .g-link:hover { color: #211D2A; }
+        .g-link[disabled] { visibility: hidden; }
+        .g-kicker { font-size: 13px; color: #6C6579; margin: 0 0 6px; }
+        .g-meter { margin: 20px 0 6px; }
+        .g-meter-track { height: 10px; border-radius: 999px; background: linear-gradient(90deg, #CFE7D7, #F6E3B0, #F6C2B4, #EE8A78); position: relative; }
+        .g-meter-dot { position: absolute; top: 50%; width: 20px; height: 20px; border-radius: 50%; background: #2D2443; border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.2); transform: translate(-50%, -50%); }
+        .g-meter-lab { display: flex; justify-content: space-between; font-size: 12px; color: #6C6579; margin-top: 8px; }
+        .g-text { font-size: 16px; line-height: 1.8; color: #211D2A; margin: 16px 0 0; }
+        .g-traits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; margin-top: 20px; }
+        .g-trait { padding: 16px 18px; border-radius: 18px; background: #F7F5FA; }
+        .g-trait small { display: block; font-size: 12.5px; color: #6C6579; }
+        .g-trait strong { display: block; font-size: 16.5px; color: #2D2443; margin: 2px 0 6px; }
+        .g-trait p { margin: 0; font-size: 14px; line-height: 1.7; color: #3B3546; }
+        .g-bars { margin-top: 20px; display: grid; gap: 8px; }
+        .g-row { display: grid; grid-template-columns: 5.5em 1fr 2em; align-items: center; gap: 10px; font-size: 13.5px; }
+        .g-row div { height: 10px; background: #F3F0F7; border-radius: 999px; overflow: hidden; }
+        .g-row div i { display: block; height: 100%; background: #B9B1C9; border-radius: 999px; }
+        .g-row.top div i { background: #EE6A55; }
+        .g-row.top span:first-child { font-weight: 700; color: #211D2A; }
+        .g-row span:last-child { text-align: right; color: #6C6579; font-variant-numeric: tabular-nums; }
+        .g-step-box { margin-top: 24px; padding: 18px 20px; border-radius: 20px; background: #FDECE8; }
+        .g-step-box small { font-size: 13px; color: #C2483A; font-weight: 700; }
+        .g-step-box p { margin: 6px 0 0; font-size: 15.5px; line-height: 1.75; color: #211D2A; }
+        .g-help { margin-top: 20px; padding: 18px 20px; border-radius: 20px; background: #2D2443; color: #fff; }
+        .g-help p { margin: 0 0 12px; font-size: 15px; line-height: 1.7; }
+        .g-help ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+        .g-help li { background: rgba(255,255,255,.1); border-radius: 14px; padding: 10px 14px; font-size: 13px; color: rgba(255,255,255,.75); }
+        .g-help li b { display: block; font-size: 22px; color: #fff; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+        .g-help small { display: block; margin-top: 10px; font-size: 12.5px; color: rgba(255,255,255,.7); }
+        .g-again { margin-top: 28px; padding-top: 22px; border-top: 1px solid #E5E0EC; }
+        .g-again > p { margin: 0 0 12px; font-weight: 700; font-size: 16px; }
+        .g-again-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+        .g-btn { padding: 12px 22px; min-height: 44px; border-radius: 999px; background: #2D2443; color: #fff; font-size: 14.5px; font-weight: 500; transition: background .2s; }
+        .g-btn:hover { background: #1F1831; }
+        .g-btn-ghost { background: #fff; color: #211D2A; border: 1px solid #E5E0EC; }
+        .g-btn-ghost:hover { background: #F3F0F7; }
+        .g-note { margin: 28px 0 0; padding-top: 16px; border-top: 1px dashed #E5E0EC; font-size: 12.5px; color: #6C6579; line-height: 1.7; }
+        @media (max-width: 600px) { .g-answers.row { grid-template-columns: 1fr; } .g-steps li { font-size: 12px; gap: 6px; } .g-opt { grid-template-columns: 1fr; } .g-opt i { grid-row: auto; grid-column: 1; justify-self: start; margin-top: 8px; } }
+
+        /* ===== 對話中的測驗 ===== */
+        .chat-choices { display: flex; flex-wrap: wrap; gap: 8px; padding-left: 46px; }
+        .chat-choices.stacked { flex-direction: column; align-items: flex-start; }
+        .chat-choices button { padding: 10px 16px; min-height: 44px; border-radius: 999px; border: 1px solid #2D2443; background: #fff; color: #2D2443; font-size: 14px; text-align: left; transition: background .18s, color .18s; }
+        .chat-choices button:hover { background: #2D2443; color: #fff; }
+        .chat-rich .g-kicker { margin: 0 0 6px; }
+        .g-rtitle { font-size: 19px; font-weight: 700; color: #211D2A; margin: 0; }
+        .chat-rich .g-text { font-size: 15px; margin-top: 12px; }
+        .chat-rich .g-traits { margin-top: 4px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+        .chat-rich .g-step-box, .chat-rich .g-help { margin-top: 0; }
+        .chat-rich .g-bars { margin-top: 14px; }
+        .chat-rich:has(.g-step-box), .chat-rich:has(.g-help) { padding: 0; border: 0; background: transparent; box-shadow: none; }
+        .chat-note { padding: 0 20px 14px; font-size: 11.5px; color: #6C6579; line-height: 1.6; background: #fff; }
+        @media (max-width: 600px) { .chat-choices { padding-left: 0; } .chat-choices.stacked button { width: 100%; } }
+
         /* 自訂對話視窗捲軸 */
         .chat-scroll::-webkit-scrollbar {
             width: 5px;
@@ -167,7 +253,7 @@
             background: transparent;
         }
         .chat-scroll::-webkit-scrollbar-thumb {
-            background: #D2C9BC;
+            background: #D6CFE2;
             border-radius: 9999px;
         }
     </style>
@@ -175,65 +261,52 @@
 <body class="min-h-screen flex flex-col justify-between selection:bg-deepTealLight selection:text-deepTeal">
 
     <!-- ==================== 頂部深夜總機狀態列與功能切換 ==================== -->
-    <header class="w-full bg-paper/95 border-b border-khakiBorder sticky top-0 z-30 backdrop-blur-md">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
-            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
+    <header class="w-full bg-deepTeal text-white sticky top-0 z-30 shadow-[0_8px_24px_-12px_rgba(31,24,49,0.6)]">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 sm:py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
                 
                 <!-- 左側：總機識別與值班狀態 -->
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-3">
-                        <!-- 復古深夜總機座機 / 暖橘桌燈 SVG -->
-                        <div class="w-10 h-10 rounded-xl bg-deepTeal text-paper flex items-center justify-center shadow-xs shrink-0 relative">
-                            <svg class="w-5 h-5 text-warmAmber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-                            </svg>
-                            <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-warmAmber ring-2 ring-paper animate-pulse"></span>
-                        </div>
-
                         <div>
                             <div class="flex items-center gap-2 flex-wrap">
-                                <h1 class="font-serif text-base sm:text-lg font-bold tracking-wide text-deepTeal">
+                                <h1 class="font-serif text-xl sm:text-2xl font-bold tracking-wide text-white">
                                     人生客服中心
                                 </h1>
-                                <span id="agent-badge" class="font-mono text-[11px] px-2 py-0.5 rounded bg-deepTealLight text-deepTeal font-medium border border-deepTeal/15">
+                                <span id="agent-badge" class="font-mono text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-white/80 font-medium">
                                     客服編號 #042
                                 </span>
                             </div>
-                            <p class="text-[11px] sm:text-xs text-inkMuted flex items-center gap-1.5 mt-0.5">
-                                <span class="inline-block w-1.5 h-1.5 rounded-full bg-warmAmber animate-pulse"></span>
+                            <p class="text-xs text-white/60 flex items-center gap-1.5 mt-1">
                                 <span id="visitor-status-text">深夜值班中，1 人在線</span>
                             </p>
                         </div>
                     </div>
 
                     <!-- 手機版右上角：緊急喘息小抽屜觸發鈕 -->
-                    <button type="button" onclick="toggleRespiteDrawer()" class="md:hidden px-3 py-1.5 rounded-lg bg-warmAmberLight hover:bg-warmAmber/20 border border-warmAmber/40 text-xs font-medium text-[#A35433] flex items-center gap-1 active:scale-95 transition-all">
-                        <span>⏸️</span>
-                        <span>暫停30秒</span>
+                    <button type="button" onclick="toggleRespiteDrawer()" class="md:hidden px-3.5 py-2 rounded-full bg-warmAmber hover:bg-[#DA5843] text-xs font-medium text-white flex items-center gap-1 active:scale-95 transition-all">
+                        <span>放空30秒</span>
                     </button>
                 </div>
 
                 <!-- 右側：雙主模組分頁切換 + 電腦版緊急喘息抽屜鈕 -->
-                <div class="flex items-center justify-between md:justify-end gap-2 pt-2 md:pt-0 border-t md:border-t-0 border-khakiBorder/70">
+                <div class="flex items-center justify-between md:justify-end gap-2">
                     <!-- 分頁導覽膠囊 -->
-                    <nav class="flex bg-paperSub p-1 rounded-xl border border-khakiBorder w-full md:w-auto" aria-label="服務分區切換">
-                        <button type="button" id="tab-btn-desk" onclick="switchTab('desk')" class="flex-1 md:flex-initial px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-deepTeal text-paper shadow-2xs transition-all flex items-center justify-center gap-1.5">
-                            <span>☎️</span>
+                    <nav class="flex bg-white/10 p-1 rounded-full w-full md:w-auto" aria-label="服務分區切換">
+                        <button type="button" id="tab-btn-desk" onclick="switchTab('desk')" class="flex-1 md:flex-initial px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white text-deepTeal shadow-sm transition-all flex items-center justify-center gap-1.5">
                             <span>即時進線</span>
                         </button>
-                        <button type="button" id="tab-btn-pantry" onclick="switchTab('pantry')" class="flex-1 md:flex-initial px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-inkMuted hover:text-ink transition-all flex items-center justify-center gap-1.5">
-                            <span>📌</span>
+                        <button type="button" id="tab-btn-pantry" onclick="switchTab('pantry')" class="flex-1 md:flex-initial px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-white/70 hover:text-white transition-all flex items-center justify-center gap-1.5">
                             <span>茶水間</span>
                         </button>
                     </nav>
 
                     <!-- 電腦版：緊急喘息按鈕抽屜 -->
-                    <button type="button" onclick="toggleRespiteDrawer()" class="hidden md:flex px-3.5 py-2 rounded-xl bg-warmAmberLight hover:bg-[#F5DFD5] border border-warmAmber/40 text-xs font-medium text-[#9E4E2E] items-center gap-1.5 transition-all active:scale-95 shrink-0">
-                        <span>⏸️</span>
-                        <span>暫停鍵 / 放空30秒</span>
+                    <button type="button" onclick="toggleRespiteDrawer()" class="hidden md:flex px-4 py-2 rounded-full bg-warmAmber hover:bg-[#DA5843] text-xs font-medium text-white items-center gap-1.5 transition-all active:scale-95 shrink-0">
+                        <span>放空 30 秒</span>
                     </button>
                     <!-- 管理後台入口（低調設計） -->
-                    <button type="button" onclick="openAdminPanel()" title="管理後台" class="hidden md:flex w-8 h-8 rounded-lg bg-paperSub hover:bg-khakiBorder/60 border border-khakiBorder text-inkMuted hover:text-ink items-center justify-center transition-all active:scale-95 shrink-0">
+                    <button type="button" onclick="openAdminPanel()" title="管理後台" class="hidden md:flex w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white/70 hover:text-white items-center justify-center transition-all active:scale-95 shrink-0">
                         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
                         </svg>
@@ -243,16 +316,15 @@
         </div>
 
         <!-- ==================== 頂部展開式小抽屜：客服小工具・緊急喘息按鈕 ==================== -->
-        <div id="respite-drawer" class="hidden border-t border-khakiBorder bg-[#F6F2EB] shadow-inner">
+        <div id="respite-drawer" class="hidden bg-[#F7F5FA] text-ink border-b border-khakiBorder">
             <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     
                     <!-- 小工具 1：不帶壓力的放空 30 秒計時器 -->
-                    <div class="p-4 rounded-xl bg-paper border border-khakiBorder flex flex-col justify-between">
+                    <div class="p-4 sm:p-5 rounded-2xl bg-paper border border-khakiBorder flex flex-col justify-between">
                         <div class="flex items-start justify-between gap-2 mb-2">
                             <div>
-                                <span class="font-mono text-[10px] uppercase tracking-wider text-deepTeal font-semibold">NO-PRESSURE TIMER</span>
-                                <h3 class="font-serif text-sm sm:text-base font-bold text-ink">放空 30 秒緊急喘息器</h3>
+                                                                <h3 class="font-serif text-sm sm:text-base font-bold text-ink">放空 30 秒緊急喘息器</h3>
                             </div>
                             <span id="timer-readout" class="font-mono text-lg font-semibold text-deepTeal bg-deepTealLight px-2.5 py-0.5 rounded-lg">30.0s</span>
                         </div>
@@ -274,10 +346,10 @@
                     </div>
 
                     <!-- 小工具 2：今日免責聲明產生器 -->
-                    <div class="p-4 rounded-xl bg-paper border border-khakiBorder flex flex-col justify-between relative overflow-hidden">
+                    <div class="p-4 sm:p-5 rounded-2xl bg-paper border border-khakiBorder flex flex-col justify-between relative overflow-hidden">
                         <div>
                             <div class="flex items-center justify-between mb-2">
-                                <span class="font-mono text-[10px] uppercase tracking-wider text-warmAmber font-semibold">DAILY EXEMPTION CARD</span>
+                                <h3 class="font-serif text-sm sm:text-base font-bold text-ink">今日免責小卡</h3>
                                 <span class="font-mono text-[10px] text-inkMuted" id="exemption-code">EX-2026-01</span>
                             </div>
                             <div class="p-3 rounded-lg bg-noteYellow/80 border border-[#E6DCB8] min-h-[66px] flex items-center">
@@ -287,9 +359,8 @@
                             </div>
                         </div>
                         <div class="flex items-center justify-between gap-2 mt-3">
-                            <button type="button" onclick="drawExemptionCard()" class="px-4 py-2 rounded-lg bg-warmAmber hover:bg-[#C7714B] text-white text-xs font-medium transition-all active:scale-95 flex items-center gap-1.5">
-                                <span>🎲</span>
-                                <span>重抽一張今日免責聲明</span>
+                            <button type="button" onclick="drawExemptionCard()" class="px-4 py-2 rounded-lg bg-warmAmber hover:bg-[#DA5843] text-white text-xs font-medium transition-all active:scale-95">
+                                重抽今日免責聲明
                             </button>
                             <button type="button" id="copy-exemption-btn" onclick="copyExemptionCard()" class="px-3 py-2 rounded-lg bg-paperSub hover:bg-khakiBorder/50 border border-khakiBorder text-xs text-ink transition-all active:scale-95">
                                 複製小卡
@@ -311,93 +382,84 @@
         <section id="section-desk" class="space-y-5 bubble-in">
             
             <!-- 接待模式三選一（可隨時切換） -->
-            <div class="paper-card rounded-2xl p-4 sm:p-5">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <div class="flex items-center gap-2">
-                        <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-deepTeal text-paper">STEP 1</span>
-                        <h2 class="text-xs sm:text-sm font-bold text-ink">選擇您要諮詢的問題（對話中可隨時切換）</h2>
+            <div class="paper-card rounded-3xl p-5 sm:p-6">
+                <div class="flex flex-wrap items-end justify-between gap-2 mb-4">
+                    <div>
+                        <h2 class="font-serif text-lg font-bold text-ink">今天想怎麼被接待？</h2>
+                        <p class="text-xs text-inkMuted mt-0.5">對話中隨時可以換。</p>
                     </div>
-                    <span id="current-mode-indicator" class="text-xs font-medium text-deepTeal">目前連線：🛌 純躺平模式</span>
+                    <span id="current-mode-indicator" class="hidden sm:inline text-xs font-medium text-deepTeal bg-deepTealLight px-2.5 py-1 rounded-full">目前連線：純躺平模式</span>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div class="grid grid-cols-3 gap-2 sm:gap-3">
                     <!-- 模式 1：純躺平模式 -->
-                    <button type="button" id="mode-card-lieflat" onclick="setReceptionMode('lieflat')" class="text-left p-3.5 rounded-xl border-2 border-deepTeal bg-deepTealLight/50 transition-all relative">
-                        <div class="flex items-center justify-between mb-1">
-                            <span class="font-bold text-sm text-deepTeal flex items-center gap-1.5">
-                                <span>🛌</span> 人生好難，可以躺平嗎?
-                            </span>
-                            <span class="mode-status-tag font-mono text-[10px] px-2 py-0.5 rounded bg-deepTeal text-paper">值班中</span>
+                    <button type="button" id="mode-card-lieflat" onclick="setReceptionMode('lieflat')" class="text-left p-3 sm:p-4 rounded-2xl border border-deepTeal bg-deepTealLight ring-1 ring-deepTeal transition-all relative">
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1 sm:mb-1">
+                            <span class="font-bold text-[13px] sm:text-sm whitespace-nowrap text-deepTeal">純躺平模式</span>
+                            <span class="mode-status-tag text-[11px] px-2 py-0.5 rounded-full bg-deepTeal text-white">值班中</span>
                         </div>
-                        <p class="text-xs text-inkMuted leading-relaxed">
+                        <p class="hidden sm:block text-xs text-inkMuted leading-relaxed">
                             不講道理、不給建議，只陪你當一顆安靜的馬鈴薯，附核准躺平證明。
                         </p>
                     </button>
 
                     <!-- 模式 2：溫柔接住模式 -->
-                    <button type="button" id="mode-card-comfort" onclick="setReceptionMode('comfort')" class="text-left p-3.5 rounded-xl border-2 border-khakiBorder bg-paperSub/60 hover:bg-warmAmberLight/35 transition-all relative">
-                        <div class="flex items-center justify-between mb-1">
-                            <span class="font-bold text-sm text-ink flex items-center gap-1.5">
-                                <span>🫂</span> 心靈受傷，可以修復嗎?
-                            </span>
-                            <span class="mode-status-tag font-mono text-[10px] px-2 py-0.5 rounded bg-khakiBorder/70 text-inkMuted">切換</span>
+                    <button type="button" id="mode-card-comfort" onclick="setReceptionMode('comfort')" class="text-left p-3 sm:p-4 rounded-2xl border border-khakiBorder bg-paper hover:border-deepTeal/40 hover:bg-paperSub transition-all relative">
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1 sm:mb-1">
+                            <span class="font-bold text-[13px] sm:text-sm whitespace-nowrap text-ink">溫柔接住模式</span>
+                            <span class="mode-status-tag text-[11px] px-2 py-0.5 rounded-full bg-paperSub text-inkMuted">切換</span>
                         </div>
-                        <p class="text-xs text-inkMuted leading-relaxed">
+                        <p class="hidden sm:block text-xs text-inkMuted leading-relaxed">
                             不強迫振作，承認這件事真的很累、很煩，給予務實且溫暖的共感陪伴。
                         </p>
                     </button>
 
                     <!-- 模式 3：安靜旁聽模式 -->
-                    <button type="button" id="mode-card-listen" onclick="setReceptionMode('listen')" class="text-left p-3.5 rounded-xl border-2 border-khakiBorder bg-paperSub/60 hover:bg-deepTealLight/30 transition-all relative">
-                        <div class="flex items-center justify-between mb-1">
-                            <span class="font-bold text-sm text-ink flex items-center gap-1.5">
-                                <span>☕</span> 需要一個安靜的陪伴
-                            </span>
-                            <span class="mode-status-tag font-mono text-[10px] px-2 py-0.5 rounded bg-khakiBorder/70 text-inkMuted">切換</span>
+                    <button type="button" id="mode-card-listen" onclick="setReceptionMode('listen')" class="text-left p-3 sm:p-4 rounded-2xl border border-khakiBorder bg-paper hover:border-deepTeal/40 hover:bg-paperSub transition-all relative">
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1 sm:mb-1">
+                            <span class="font-bold text-[13px] sm:text-sm whitespace-nowrap text-ink">安靜旁聽模式</span>
+                            <span class="mode-status-tag text-[11px] px-2 py-0.5 rounded-full bg-paperSub text-inkMuted">切換</span>
                         </div>
-                        <p class="text-xs text-inkMuted leading-relaxed">
+                        <p class="hidden sm:block text-xs text-inkMuted leading-relaxed">
                             客服只負責點頭、遞熱茶與安靜傾聽，回應簡短溫暖，不打擾你的思緒。
                         </p>
                     </button>
                 </div>
 
                 <!-- 純躺平模式專屬小互動列：一鍵核准今日躺平證明書 -->
-                <div id="lieflat-perk-bar" class="mt-3.5 pt-3 border-t border-dashed border-khakiBorder flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div id="lieflat-perk-bar" class="mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-khakiBorder flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                     <div class="flex items-center gap-2 text-xs text-inkMuted">
-                        <span class="text-warmAmber">✦</span>
-                        <span>純躺平模式專屬服務：無需理由，可直接請值班人員蓋章核發今日免努力證明。</span>
+                        <span class="hidden sm:inline">純躺平模式專屬服務：無需理由，可直接請值班人員蓋章核發今日免努力證明。</span>
                     </div>
-                    <button type="button" onclick="openLieFlatCertModal()" class="px-3.5 py-2 rounded-lg bg-warmAmber hover:bg-[#C6704A] text-white text-xs font-medium shadow-2xs transition-all active:scale-95 shrink-0 flex items-center justify-center gap-1.5">
-                        <span>🪪</span>
-                        <span>一鍵核准今日躺平證明書</span>
+                    <button type="button" onclick="openLieFlatCertModal()" class="px-4 py-2.5 rounded-full bg-warmAmber hover:bg-[#DA5843] text-white text-xs font-medium shadow-2xs transition-all active:scale-95 shrink-0">
+                        一鍵核准今日躺平證明書
                     </button>
                 </div>
             </div>
 
             <!-- 即時客服對話視窗主體 -->
-            <div class="paper-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="paper-card rounded-3xl overflow-hidden flex flex-col">
                 <!-- 對話台頂部工單資訊列 -->
-                <div class="px-4 sm:px-6 py-3 bg-paperSub/90 border-b border-khakiBorder flex flex-wrap items-center justify-between gap-2">
+                <div class="px-4 sm:px-6 py-3.5 bg-paper border-b border-khakiBorder flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
                         <span class="font-mono text-xs font-semibold text-deepTeal" id="session-ticket-no">進線單號 #CS-2026-809</span>
-                        <span class="text-khakiBorder">|</span>
+                        <span class="text-inkMuted/40">·</span>
                         <span class="text-xs text-inkMuted" id="session-start-time">已接通專線</span>
                     </div>
-                    <button type="button" onclick="openClosingSummaryModal()" class="px-3 py-1.5 rounded-lg bg-paper hover:bg-deepTeal hover:text-paper border border-khakiBorder text-xs font-medium text-ink transition-all active:scale-95 flex items-center gap-1.5">
-                        <span>🧾</span>
-                        <span>結束本次進線 / 領取服務結案小卡</span>
+                    <button type="button" onclick="openClosingSummaryModal()" class="px-3.5 py-1.5 rounded-full bg-paper hover:bg-deepTeal hover:text-paper border border-khakiBorder text-xs font-medium text-ink transition-all active:scale-95">
+                        結束本次進線
                     </button>
                 </div>
 
                 <!-- 對話訊息流區域 -->
-                <div id="chat-messages" class="chat-scroll p-4 sm:p-6 space-y-4 min-h-[300px] max-h-[430px] overflow-y-auto bg-[#FCFBF8]">
+                <div id="chat-messages" class="chat-scroll p-4 sm:p-6 space-y-5 min-h-[340px] max-h-[56vh] sm:max-h-[520px] overflow-y-auto bg-[#FAF9FC]">
                     <!-- 初始值班人員歡迎訊息（由 JS 初始化填入） -->
                 </div>
 
                 <!-- 正在輸入中提示條 -->
-                <div id="typing-indicator" class="hidden px-5 py-2 bg-[#FCFBF8] border-t border-khakiBorder/40 text-xs text-inkMuted flex items-center gap-2">
+                <div id="typing-indicator" class="hidden px-5 py-2 bg-[#FAF9FC] text-xs text-inkMuted flex items-center gap-2">
                     <span id="typing-agent-no" class="font-mono text-deepTeal font-medium">#042</span>
-                    <span>客服正在輸入中</span>
+                    <span>值班人員正在輸入中</span>
                     <span class="inline-flex gap-1">
                         <span class="w-1.5 h-1.5 rounded-full bg-warmAmber typing-dot"></span>
                         <span class="w-1.5 h-1.5 rounded-full bg-warmAmber typing-dot"></span>
@@ -406,38 +468,41 @@
                 </div>
 
                 <!-- 快速心情情境按鈕列 -->
-                <div class="px-4 sm:px-6 pt-3 pb-2 bg-paperSub/70 border-t border-khakiBorder">
-                    <div class="text-[11px] font-mono text-inkMuted mb-2">快速進線情境（點擊直接發送）：</div>
-                    <div class="flex flex-wrap gap-1.5 sm:gap-2">
-                        <button type="button" onclick="sendQuickScenario('今天只想當一顆石頭')" class="px-3 py-1.5 rounded-full bg-paper hover:bg-deepTealLight border border-khakiBorder text-xs text-ink transition-all active:scale-95">
-                            🪨 今天只想當一顆石頭
+                <div class="px-4 sm:px-6 pt-3 pb-1 bg-paper border-t border-khakiBorder">
+                    <div class="flex gap-2 overflow-x-auto pb-2 -mx-1 px-1">
+                        <button type="button" onclick="if(!isAgentTyping){quiz=null;appendUserMessage('我想做個小測驗，找找方向');agentSay(['好，你現在比較接近哪一種？']).then(()=>offerDirections());}" class="shrink-0 px-3.5 py-2 rounded-full bg-warmAmberLight hover:bg-[#FBDDD6] text-xs text-[#C2483A] font-medium transition-all active:scale-95">
+                            做個小測驗找方向
                         </button>
-                        <button type="button" onclick="sendQuickScenario('工作生活好煩，不想努力了')" class="px-3 py-1.5 rounded-full bg-paper hover:bg-deepTealLight border border-khakiBorder text-xs text-ink transition-all active:scale-95">
-                            🌀 工作生活好煩，不想努力了
+                        <button type="button" onclick="sendQuickScenario('今天只想當一顆石頭')" class="shrink-0 px-3.5 py-2 rounded-full bg-paperSub hover:bg-deepTealLight text-xs text-ink transition-all active:scale-95">
+                            今天只想當一顆石頭
                         </button>
-                        <button type="button" onclick="sendQuickScenario('沒發生什麼大事，但就是好累')" class="px-3 py-1.5 rounded-full bg-paper hover:bg-deepTealLight border border-khakiBorder text-xs text-ink transition-all active:scale-95">
-                            🪫 沒發生什麼大事，但就是好累
+                        <button type="button" onclick="sendQuickScenario('工作/生活好煩，不想努力了')" class="shrink-0 px-3.5 py-2 rounded-full bg-paperSub hover:bg-deepTealLight text-xs text-ink transition-all active:scale-95">
+                            工作／生活好煩，不想努力了
                         </button>
-                        <button type="button" onclick="sendQuickScenario('需要有人說一聲辛苦了')" class="px-3 py-1.5 rounded-full bg-paper hover:bg-deepTealLight border border-khakiBorder text-xs text-ink transition-all active:scale-95">
-                            🍵 需要有人說一聲辛苦了
+                        <button type="button" onclick="sendQuickScenario('沒發生什麼大事，但就是好累')" class="shrink-0 px-3.5 py-2 rounded-full bg-paperSub hover:bg-deepTealLight text-xs text-ink transition-all active:scale-95">
+                            沒發生什麼大事，但就是好累
+                        </button>
+                        <button type="button" onclick="sendQuickScenario('需要有人說一聲辛苦了')" class="shrink-0 px-3.5 py-2 rounded-full bg-paperSub hover:bg-deepTealLight text-xs text-ink transition-all active:scale-95">
+                            需要有人說一聲辛苦了
                         </button>
                     </div>
                 </div>
 
                 <!-- 自由文字輸入框 -->
-                <form onsubmit="handleChatSubmit(event)" class="p-3 sm:p-4 bg-paper border-t border-khakiBorder flex items-end gap-2.5">
+                <form onsubmit="handleChatSubmit(event)" class="px-3 sm:px-5 pb-4 pt-2 bg-paper flex items-end gap-2.5">
                     <textarea 
                         id="chat-input" 
                         rows="2" 
                         placeholder="把想說的話、懶得解釋的情緒打在這裡…（按 Enter 送出，Shift+Enter 換行）"
                         onkeydown="handleInputKeydown(event)"
-                        class="flex-1 rounded-xl bg-paperSub/80 border border-khakiBorder focus:border-deepTeal focus:bg-white focus:ring-2 focus:ring-deepTealLight focus:outline-none px-3.5 py-2.5 text-sm text-ink placeholder-inkMuted/70 resize-none leading-relaxed"
+                        class="flex-1 rounded-2xl bg-paperSub border border-transparent focus:border-deepTeal focus:bg-white focus:ring-2 focus:ring-deepTealLight focus:outline-none px-4 py-3 text-sm text-ink placeholder-inkMuted/70 resize-none leading-relaxed"
                     ></textarea>
-                    <button type="submit" class="px-5 py-3 rounded-xl bg-deepTeal hover:bg-deepTealHover text-paper text-xs sm:text-sm font-medium shadow-xs transition-all active:scale-95 shrink-0 flex items-center gap-1.5">
+                    <button type="submit" class="px-5 py-3.5 rounded-2xl bg-deepTeal hover:bg-deepTealHover text-paper text-xs sm:text-sm font-medium shadow-xs transition-all active:scale-95 shrink-0 flex items-center gap-1.5">
                         <span>傳送</span>
                         <span class="font-mono text-[11px] opacity-80">↵</span>
                     </button>
                 </form>
+                <p class="chat-note">這裡不是醫療服務，測驗結果僅供自我參考。需要有人陪你談時，可撥 <b>1925</b> 安心專線（24 小時、免付費）。</p>
             </div>
         </section>
 
@@ -447,26 +512,26 @@
         <section id="section-pantry" class="hidden space-y-6 bubble-in">
             
             <!-- 茶水間布告欄表頭與張貼表單 -->
-            <div class="paper-card rounded-2xl p-5 sm:p-6">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-khakiBorder mb-5">
+            <div class="paper-card rounded-3xl p-5 sm:p-7">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
                     <div>
                         <div class="flex items-center gap-2">
-                            <span class="text-lg">📌</span>
-                            <h2 class="font-serif text-lg sm:text-xl font-bold text-deepTeal">茶水間・匿名留言</h2>
+                            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-deepTeal leading-tight">茶水間留言板</h2>
                         </div>
                         <p class="text-xs text-inkMuted mt-1">
-                            跟你公司的茶水間一樣，可以躲在這裡好好喘一口氣或者聽聽他人的八卦
+                            總機隔壁的熱水壺永遠開著。這裡不評分、不說教，你可以匿名吐口氣，或給路過的人遞杯熱茶。
                         </p>
                     </div>
-                    <div class="font-mono text-xs px-3 py-1.5 rounded-lg bg-paperSub border border-khakiBorder text-inkMuted self-start sm:self-center">
+                    <div class="text-xs px-3 py-1.5 rounded-full bg-paperSub text-inkMuted self-start sm:self-end shrink-0">
                         目前牆上紙條：<strong id="wall-count" class="text-deepTeal">7</strong> 則
                     </div>
                 </div>
 
                 <!-- 張貼匿名紙條表單 -->
-                <form onsubmit="handlePostNote(event)" class="space-y-3.5 bg-paperSub/60 p-4 rounded-xl border border-khakiBorder/80">
+                <form onsubmit="handlePostNote(event)" class="space-y-3.5 bg-paperSub p-4 sm:p-5 rounded-2xl">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span class="text-xs font-bold text-ink">✍️ 寫一張匿名便利貼</span>
+                        <span class="text-xs font-bold text-ink">寫一張匿名便利貼掛上牆</span>
+                        <span class="text-[11px] text-inkMuted">所有訪客都看得到，會隨機給你一個匿名代號</span>
                     </div>
 
                     <!-- 心情標籤選擇 -->
@@ -474,14 +539,14 @@
                         <button type="button" data-tag="#純吐苦水" class="note-tag-btn px-3 py-1 rounded-full text-xs font-medium bg-deepTeal text-paper border border-deepTeal transition-all">
                             #純吐苦水
                         </button>
-                        <button type="button" data-tag="#躺平宣言" class="note-tag-btn px-3 py-1 rounded-full text-xs font-medium bg-paper text-ink border border-khakiBorder hover:border-deepTeal transition-all">
-                            #躺平宣言
+                        <button type="button" data-tag="#今日躺平宣言" class="note-tag-btn px-3 py-1 rounded-full text-xs font-medium bg-paper text-ink border border-khakiBorder hover:border-deepTeal transition-all">
+                            #今日躺平宣言
                         </button>
-                        <button type="button" data-tag="#給點雞湯" class="note-tag-btn px-3 py-1 rounded-full text-xs font-medium bg-paper text-ink border border-khakiBorder hover:border-deepTeal transition-all">
-                            #給點雞湯
+                        <button type="button" data-tag="#微光打氣" class="note-tag-btn px-3 py-1 rounded-full text-xs font-medium bg-paper text-ink border border-khakiBorder hover:border-deepTeal transition-all">
+                            #微光打氣
                         </button>
-                        <button type="button" data-tag="#路過看看" class="note-tag-btn px-3 py-1 rounded-full text-xs font-medium bg-paper text-ink border border-khakiBorder hover:border-deepTeal transition-all">
-                            #路過看看
+                        <button type="button" data-tag="#路過留個言" class="note-tag-btn px-3 py-1 rounded-full text-xs font-medium bg-paper text-ink border border-khakiBorder hover:border-deepTeal transition-all">
+                            #路過留個言
                         </button>
                     </div>
 
@@ -490,11 +555,11 @@
                             id="new-note-input" 
                             rows="2" 
                             maxlength="140"
-                            placeholder="留下任何你想說的吧（限140字）"
-                            class="flex-1 rounded-xl bg-paper border border-khakiBorder focus:border-deepTeal focus:bg-white focus:outline-none p-3 text-sm text-ink placeholder-inkMuted/70 resize-none"
+                            placeholder="寫下今天不想忍耐的碎念、小小的喘息，或留給陌生人的一句暖話（限 140 字）…"
+                            class="flex-1 rounded-2xl bg-paper border border-khakiBorder focus:border-deepTeal focus:bg-white focus:outline-none p-3 text-sm text-ink placeholder-inkMuted/70 resize-none"
                         ></textarea>
-                        <button type="submit" class="px-5 py-3 rounded-xl bg-warmAmber hover:bg-[#C6704A] text-white text-xs sm:text-sm font-medium shadow-xs transition-all active:scale-95 shrink-0 flex items-center justify-center gap-1.5">
-                            <span>貼上布告欄</span>
+                        <button type="submit" class="px-5 py-3 rounded-2xl bg-warmAmber hover:bg-[#DA5843] text-white text-xs sm:text-sm font-medium shadow-xs transition-all active:scale-95 shrink-0">
+                            貼上布告欄
                         </button>
                     </div>
                 </form>
@@ -503,20 +568,20 @@
             <!-- 標籤篩選列 -->
             <div class="flex items-center justify-between flex-wrap gap-2">
                 <div class="flex flex-wrap gap-1.5" id="wall-filter-bar">
-                    <button type="button" onclick="filterWall('ALL')" data-filter="ALL" class="wall-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-deepTeal text-paper transition-all">
+                    <button type="button" onclick="filterWall('ALL')" data-filter="ALL" class="wall-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-deepTeal text-paper transition-all">
                         全部紙條
                     </button>
-                    <button type="button" onclick="filterWall('#純吐苦水')" data-filter="#純吐苦水" class="wall-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-paper border border-khakiBorder text-inkMuted hover:text-ink transition-all">
+                    <button type="button" onclick="filterWall('#純吐苦水')" data-filter="#純吐苦水" class="wall-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-paper border border-khakiBorder text-inkMuted hover:text-ink transition-all">
                         #純吐苦水
                     </button>
-                    <button type="button" onclick="filterWall('#躺平宣言')" data-filter="#今日躺平宣言" class="wall-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-paper border border-khakiBorder text-inkMuted hover:text-ink transition-all">
-                        #躺平宣言
+                    <button type="button" onclick="filterWall('#今日躺平宣言')" data-filter="#今日躺平宣言" class="wall-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-paper border border-khakiBorder text-inkMuted hover:text-ink transition-all">
+                        #今日躺平宣言
                     </button>
-                    <button type="button" onclick="filterWall('#給點雞湯')" data-filter="#微光打氣" class="wall-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-paper border border-khakiBorder text-inkMuted hover:text-ink transition-all">
-                        #給點雞湯
+                    <button type="button" onclick="filterWall('#微光打氣')" data-filter="#微光打氣" class="wall-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-paper border border-khakiBorder text-inkMuted hover:text-ink transition-all">
+                        #微光打氣
                     </button>
-                    <button type="button" onclick="filterWall('#路過看看')" data-filter="#路過留個言" class="wall-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-paper border border-khakiBorder text-inkMuted hover:text-ink transition-all">
-                        #路過看看
+                    <button type="button" onclick="filterWall('#路過留個言')" data-filter="#路過留個言" class="wall-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-paper border border-khakiBorder text-inkMuted hover:text-ink transition-all">
+                        #路過留個言
                     </button>
                 </div>
             </div>
@@ -530,27 +595,26 @@
     </main>
 
     <!-- ==================== 頁尾與非醫療聲明 ==================== -->
-    <footer class="w-full border-t border-khakiBorder bg-paper/90 py-5 px-4 mt-10">
+    <footer class="w-full py-8 px-4 mt-6">
         <div class="max-w-4xl mx-auto text-center space-y-1.5">
-            <p class="text-xs font-medium text-deepTeal">
+            <p class="text-xs font-medium text-inkMuted">
                 24H人生客服中心｜本服務純屬文字陪伴與心情抒發，無任何醫療或專業心理諮商效用
             </p>
-            <p class="text-[11px] text-inkMuted leading-relaxed">
-                若您正面臨難以獨自承受的心理重擔或情緒危機，請隨時尋求專業醫療與心理諮商協助（台灣衛福部 24 小時安心專線：1925）
+            <p class="text-[11px] text-inkMuted/80 leading-relaxed">
+                若您正面臨難以獨自承受的心理重擔或情緒危機，請隨時尋求專業醫療與心理諮商協助（台灣衛福部 24 小時安心專線：1925）。
             </p>
         </div>
     </footer>
 
     <!-- ==================== 彈窗 A：今日躺平證明書（純躺平模式互動） ==================== -->
     <div id="cert-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/45 backdrop-blur-xs p-4">
-        <div class="bg-paper rounded-2xl max-w-md w-full p-5 sm:p-7 border border-khakiBorder shadow-2xl relative bubble-in max-h-[92vh] overflow-y-auto">
+        <div class="bg-paper rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative bubble-in max-h-[92vh] overflow-y-auto">
             <button type="button" onclick="closeLieFlatCertModal()" aria-label="關閉視窗" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-paperSub hover:bg-khakiBorder/60 flex items-center justify-center text-inkMuted hover:text-ink text-sm">
                 ✕
             </button>
 
             <div class="mb-4">
-                <span class="font-mono text-[10px] uppercase tracking-wider text-deepTeal font-semibold">OFFICIAL LIE-FLAT CERTIFICATE</span>
-                <h3 class="font-serif text-lg sm:text-xl font-bold text-ink">今日躺平證明書</h3>
+                                <h3 class="font-serif text-2xl font-bold text-ink">今日躺平證明書</h3>
             </div>
 
             <!-- 可自訂持證人暱稱 -->
@@ -560,7 +624,7 @@
             </div>
 
             <!-- 復古紙質證明書主體 -->
-            <div class="p-5 rounded-xl bg-[#FDFBF7] border-2 border-deepTeal relative overflow-hidden mb-5 shadow-inner">
+            <div class="p-5 rounded-xl bg-[#FFFFFF] border-2 border-deepTeal relative overflow-hidden mb-5 shadow-inner">
                 <div class="flex items-center justify-between border-b-2 border-deepTeal pb-2.5 mb-3">
                     <div>
                         <p class="font-serif font-bold text-base sm:text-lg tracking-widest text-deepTeal">合法躺平核准證明</p>
@@ -589,7 +653,7 @@
                 </p>
 
                 <!-- 紅色官方核准印章 -->
-                <div id="cert-red-stamp" class="official-stamp absolute right-4 bottom-14 px-3 py-1.5 rounded bg-[#FDFBF7]/90 text-center">
+                <div id="cert-red-stamp" class="official-stamp absolute right-4 bottom-14 px-3 py-1.5 rounded bg-[#FFFFFF]/90 text-center">
                     <div class="text-[9px] font-mono leading-none mb-0.5">人生客服總機</div>
                     <div class="text-sm font-serif font-bold tracking-wider leading-tight">核准躺平<br>免予檢討</div>
                 </div>
@@ -597,11 +661,10 @@
 
             <div class="flex flex-col sm:flex-row gap-2.5">
                 <button type="button" onclick="reStampCert()" class="px-4 py-2.5 rounded-xl bg-paperSub hover:bg-khakiBorder/50 border border-khakiBorder text-xs sm:text-sm font-medium text-ink transition-all active:scale-95">
-                    💮 重新蓋章
+                    重新蓋章
                 </button>
-                <button type="button" id="copy-cert-btn" onclick="copyCertText()" class="flex-1 px-4 py-2.5 rounded-xl bg-deepTeal hover:bg-deepTealHover text-paper text-xs sm:text-sm font-medium transition-all flex items-center justify-center gap-1.5 active:scale-95">
-                    <span>📋</span>
-                    <span>複製證明書文字</span>
+                <button type="button" id="copy-cert-btn" onclick="copyCertText()" class="flex-1 px-4 py-2.5 rounded-xl bg-deepTeal hover:bg-deepTealHover text-paper text-xs sm:text-sm font-medium transition-all flex items-center justify-center active:scale-95">
+                    複製證明書文字
                 </button>
             </div>
         </div>
@@ -678,7 +741,6 @@
                     <div class="paper-card rounded-xl overflow-hidden">
                         <div class="flex items-center justify-between px-4 py-3 bg-paperSub border-b border-khakiBorder">
                             <div class="flex items-center gap-2">
-                                <span class="text-sm">📋</span>
                                 <h3 class="text-sm font-bold text-ink">服務結案小卡 · 開啟記錄</h3>
                             </div>
                             <span id="closing-log-count" class="font-mono text-xs px-2 py-0.5 rounded-full bg-deepTeal text-paper">0 筆</span>
@@ -691,26 +753,25 @@
                     <!-- 接待模式使用分布 -->
                     <div class="paper-card rounded-xl overflow-hidden">
                         <div class="flex items-center gap-2 px-4 py-3 bg-paperSub border-b border-khakiBorder">
-                            <span class="text-sm">📊</span>
                             <h3 class="text-sm font-bold text-ink">接待模式使用統計</h3>
                         </div>
                         <div class="p-4 space-y-3">
                             <div class="flex items-center gap-3">
-                                <span class="text-xs w-28 text-inkMuted shrink-0">🛌 純躺平模式</span>
+                                <span class="text-xs w-24 text-inkMuted shrink-0">純躺平模式</span>
                                 <div class="flex-1 h-2.5 bg-paperSub rounded-full overflow-hidden border border-khakiBorder/60">
                                     <div id="bar-lieflat" class="h-full bg-deepTeal rounded-full transition-all duration-500" style="width:0%"></div>
                                 </div>
                                 <span id="cnt-lieflat" class="font-mono text-xs text-deepTeal w-8 text-right">0</span>
                             </div>
                             <div class="flex items-center gap-3">
-                                <span class="text-xs w-28 text-inkMuted shrink-0">🫂 溫柔接住模式</span>
+                                <span class="text-xs w-24 text-inkMuted shrink-0">溫柔接住模式</span>
                                 <div class="flex-1 h-2.5 bg-paperSub rounded-full overflow-hidden border border-khakiBorder/60">
                                     <div id="bar-comfort" class="h-full bg-warmAmber rounded-full transition-all duration-500" style="width:0%"></div>
                                 </div>
                                 <span id="cnt-comfort" class="font-mono text-xs text-warmAmber w-8 text-right">0</span>
                             </div>
                             <div class="flex items-center gap-3">
-                                <span class="text-xs w-28 text-inkMuted shrink-0">☕ 安靜旁聽模式</span>
+                                <span class="text-xs w-24 text-inkMuted shrink-0">安靜旁聽模式</span>
                                 <div class="flex-1 h-2.5 bg-paperSub rounded-full overflow-hidden border border-khakiBorder/60">
                                     <div id="bar-listen" class="h-full bg-green-600 rounded-full transition-all duration-500" style="width:0%"></div>
                                 </div>
@@ -722,7 +783,6 @@
                     <!-- 茶水間貼紙互動統計 -->
                     <div class="paper-card rounded-xl overflow-hidden">
                         <div class="flex items-center gap-2 px-4 py-3 bg-paperSub border-b border-khakiBorder">
-                            <span class="text-sm">🏷️</span>
                             <h3 class="text-sm font-bold text-ink">茶水間互動貼紙統計</h3>
                         </div>
                         <div class="p-4 grid grid-cols-3 gap-3">
@@ -765,19 +825,18 @@
 
     <!-- ==================== 彈窗 B：結束本次進線 / 服務結案小卡 ==================== -->
     <div id="closing-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/45 backdrop-blur-xs p-4">
-        <div class="bg-paper rounded-2xl max-w-md w-full p-5 sm:p-7 border border-khakiBorder shadow-2xl relative bubble-in">
+        <div class="bg-paper rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative bubble-in">
             <button type="button" onclick="closeClosingSummaryModal()" aria-label="關閉視窗" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-paperSub hover:bg-khakiBorder/60 flex items-center justify-center text-inkMuted hover:text-ink text-sm">
                 ✕
             </button>
 
             <div class="text-center mb-4">
-                <span class="font-mono text-[10px] uppercase tracking-wider text-warmAmber font-semibold">SERVICE CLOSING RECEIPT</span>
-                <h3 class="font-serif text-xl font-bold text-deepTeal mt-0.5">今日進線服務結案小卡</h3>
+                                <h3 class="font-serif text-2xl font-bold text-deepTeal">今天的結案小卡</h3>
                 <p class="text-xs text-inkMuted mt-1">感謝撥通深夜專線，本次對話紀錄已安全封存。</p>
             </div>
 
             <!-- 結案小卡紙張 -->
-            <div class="p-5 rounded-xl bg-[#FDFBF7] border border-khakiBorder shadow-inner relative">
+            <div class="p-5 rounded-xl bg-[#FFFFFF] border border-khakiBorder shadow-inner relative">
                 <div class="flex items-center justify-between text-xs font-mono text-inkMuted pb-2.5 border-b border-khakiBorder">
                     <span id="closing-ticket-no">#CS-2026-809</span>
                     <span id="closing-time">2026-11-22</span>
@@ -786,7 +845,7 @@
                 <div class="py-3.5 space-y-2 text-xs sm:text-sm">
                     <div class="flex justify-between">
                         <span class="text-inkMuted">本次接待模式：</span>
-                        <span id="closing-mode-name" class="font-bold text-deepTeal">🛌 純躺平模式</span>
+                        <span id="closing-mode-name" class="font-bold text-deepTeal">純躺平模式</span>
                     </div>
                     <div class="flex justify-between">
                         <span class="text-inkMuted">值班人員：</span>
@@ -864,6 +923,356 @@
         }
 
         /* =====================================================================
+           0.5 找方向：引導式三步驟（選狀況 → 做測驗 → 看結果）
+           ===================================================================== */
+        const HELP_LINES = `
+            <ul>
+                <li><b>1925</b>安心專線・24 小時</li>
+                <li><b>1995</b>生命線</li>
+                <li><b>1980</b>張老師專線</li>
+            </ul>`;
+
+        const GUIDE_QUIZZES = {
+            mood: {
+                pick: '心情很低落，想找人說說',
+                sub: '用 6 個問題，看看最近心裡扛了多少',
+                name: '心情量表',
+                hint: '想想最近兩個星期，這種情況出現得多頻繁？',
+                scale: ['沒有', '偶爾', '有時', '常常', '幾乎每天'],
+                qs: [
+                    '睡不好，很難睡著、容易醒來或太早醒',
+                    '心裡一直很緊繃，很難放鬆下來',
+                    '容易煩躁，一點小事就想發脾氣',
+                    '心情很低落，對什麼都提不起勁',
+                    '覺得自己不夠好，好像比不上別人',
+                    '曾經閃過「不想活了」或想傷害自己的念頭'
+                ]
+            },
+            self: {
+                pick: '不太了解自己，覺得很迷惘',
+                sub: '用 8 個二選一，看看你自然的樣子',
+                name: '人格特質小測驗',
+                hint: '不用想太久，選比較像你的那一個。',
+                qs: [
+                    { ax: 'energy', q: '忙了一整個星期，週末你比較想…', a: '約朋友出去走走', b: '一個人待在家充電' },
+                    { ax: 'info',   q: '學一樣新東西時，你比較喜歡…', a: '照著步驟一步一步來', b: '先懂大概，再自己摸索' },
+                    { ax: 'decide', q: '要做決定的時候，你比較在意…', a: '合不合理、划不划算', b: '大家的感受好不好' },
+                    { ax: 'pace',   q: '出門旅行，你通常…', a: '先把行程排好', b: '到了再看心情決定' },
+                    { ax: 'energy', q: '遇到煩心的事，你通常會…', a: '找人聊一聊就好多了', b: '先自己想清楚再說' },
+                    { ax: 'info',   q: '朋友比較常說你…', a: '很實際、很細心', b: '想法很多、常有新點子' },
+                    { ax: 'decide', q: '朋友找你訴苦，你的第一個反應是…', a: '幫他想辦法解決', b: '先陪著他、聽他說' },
+                    { ax: 'pace',   q: '面對截止日期，你比較常…', a: '提早一點一點做完', b: '最後衝刺反而最有效率' }
+                ]
+            },
+            work: {
+                pick: '卡在工作上，不知道往哪裡走',
+                sub: '用 12 個問題，找出你比較有興趣的工作類型',
+                name: '求職方向測驗',
+                hint: '你對這件事的感覺是？',
+                scale: ['不太喜歡', '還好', '喜歡'],
+                qs: [
+                    { t: 'R', q: '動手修理、組裝或製作東西' },
+                    { t: 'I', q: '弄懂一件事情背後的原理' },
+                    { t: 'A', q: '寫作、畫畫、設計或拍影片' },
+                    { t: 'S', q: '教別人、陪別人度過困難' },
+                    { t: 'E', q: '說服別人，或帶一群人完成目標' },
+                    { t: 'C', q: '把資料、表格整理得清清楚楚' },
+                    { t: 'R', q: '在戶外或現場工作，而不是一直坐著' },
+                    { t: 'I', q: '分析資料，找出問題的答案' },
+                    { t: 'A', q: '用自己的方式表達想法和感受' },
+                    { t: 'S', q: '在團隊裡照顧大家、讓氣氛變好' },
+                    { t: 'E', q: '談生意、推動一個新計畫' },
+                    { t: 'C', q: '照著清楚的流程，把事情確實做好' }
+                ]
+            }
+        };
+
+        const TRAITS = {
+            energy: { name: '充電方式', a: ['跟人相處會充電', '和人聊天、一起做事會讓你有精神。累的時候，找個信任的人說說話，通常最有用。'], b: ['獨處會充電', '安靜的時間對你很重要。累的時候不用勉強社交，先把自己的空間留出來。'], m: ['兩種方式都需要', '有時想熱鬧，有時想安靜，跟著當下的感覺走就好。'] },
+            info:   { name: '看事情的方式', a: ['重視具體細節', '你習慣從實際的東西開始，一步一步把事情弄踏實。'], b: ['喜歡看大方向', '你常先抓整體和可能性，點子多，細節可以邊做邊補。'], m: ['細節和大方向都顧', '你能在兩種角度之間切換，這是很實用的能力。'] },
+            decide: { name: '做決定時', a: ['先看道理', '你習慣先想清楚利弊，冷靜是你的優點。'], b: ['先顧感受', '你很在意人和人之間的感受，身邊的人通常覺得你很溫暖。'], m: ['道理和感受都會想', '你會在兩邊之間找平衡，只是有時候會想比較久。'] },
+            pace:   { name: '做事節奏', a: ['喜歡有計畫', '事情排好了你會比較安心，按部就班是你的節奏。'], b: ['喜歡保持彈性', '你在變化裡反而有活力，臨場應變是你的強項。'], m: ['計畫和彈性都可以', '看情況調整節奏，你兩種方式都能適應。'] }
+        };
+
+        const SELF_STEPS = {
+            a: '這星期找一個讓你自在的人，約喝杯飲料或打通電話，聊聊你最近在想的事。說出口，常常就比較清楚了。',
+            b: '今天睡前花 5 分鐘，在紙上寫下「最近讓我有精神的一件事」和「最近讓我很累的一件事」。不用寫得好，寫下來就好。',
+            m: '這星期留意一下：哪些時候你覺得最像自己？記下一兩個片段，它們會慢慢拼出你的樣子。'
+        };
+
+        const RIASEC = {
+            R: { n: '實作型', d: '喜歡動手、看得到成果的工作，重視實際和效率。', ex: '技術維修、工程現場、餐飲、園藝、物流' },
+            I: { n: '研究型', d: '喜歡思考和分析，想把事情弄懂、弄清楚。', ex: '研究、資料分析、品管、醫事檢驗、程式開發' },
+            A: { n: '藝術型', d: '喜歡創作和表達，需要一點自由發揮的空間。', ex: '設計、文字編輯、影音製作、行銷企劃、手作' },
+            S: { n: '助人型', d: '喜歡和人互動，看到別人變好會很有成就感。', ex: '教學、社工、照護、客服、人資' },
+            E: { n: '企業型', d: '喜歡帶動和說服別人，享受把計畫推動起來。', ex: '業務、創業、專案管理、門市管理、公關' },
+            C: { n: '事務型', d: '喜歡有條理、規則清楚的工作，細心又可靠。', ex: '行政、會計、資料管理、採購、秘書' }
+        };
+        const RIASEC_STEP = {
+            R: '這星期找一個你有興趣的實作課程或體驗活動（像木工、烘焙、志工現場工作），報名一次試試看。',
+            I: '挑一個你好奇的領域，看一支入門影片或一篇介紹文章，記下一個你還想知道更多的問題。',
+            A: '花 30 分鐘做一個小作品：寫一段文字、拍幾張照片，或畫點東西。不用給誰看，只是確認你喜不喜歡。',
+            S: '想想身邊有沒有你欣賞的老師、社工或照顧者，約他聊 15 分鐘，問問他的工作日常。',
+            E: '在求職網站搜尋一個你有興趣的職缺，把職務內容讀完，圈出你已經會的和還想學的。',
+            C: '把你過去做過的工作或專案列成一張表，寫下每一項你負責的事。這份清單就是履歷的起點。'
+        };
+
+        const MOOD_BANDS = [
+            { max: 5,  t: '最近大致還撐得住', d: '你最近的狀態還算穩。就算偶爾有些波動，也是很正常的事。願意停下來看看自己，本身就是一種照顧。', s: '今天留 10 分鐘給自己，做一件讓你放鬆的小事，像是散步、泡杯熱茶，或聽一首喜歡的歌。' },
+            { max: 9,  t: '最近有點累了', d: '最近有一些事情在消耗你，身心都開始有感覺。這不代表你不夠好，只是你需要喘口氣了。', s: '今晚試著比平常早 30 分鐘放下手機，讓自己好好睡一覺。睡眠是最實在的補充。' },
+            { max: 14, t: '最近心裡扛了不少', d: '你最近承受的壓力不小，而且已經持續一段時間了。不用一個人硬撐，找人說說會比較輕鬆。', s: '這星期找一個信任的人，說說你最近的狀況。如果身邊沒有適合的人，也可以撥 1925 安心專線，有人會陪你聊。' },
+            { max: 99, t: '最近真的很辛苦', d: '你最近的心情很重，能撐到現在已經很不容易了。這種時候很需要有人陪著，請不要一個人扛。', s: '今天就找一個人說說話。可以是信任的家人朋友，也可以直接撥 1925 安心專線，他們 24 小時都在。' }
+        ];
+
+        /* ---------- 每一題的口語問法（意思不變，每次隨機挑一種） ---------- */
+        const ASK = {
+            mood: [
+                ['先從睡覺問起好了。最近兩個禮拜，你睡得好嗎？會不會很難睡著、半夜一直醒，或天還沒亮就醒了？',
+                 '最近晚上都睡得怎麼樣？有沒有翻來覆去睡不著，或是睡到一半就醒、醒了就睡不回去？',
+                 '我想先關心一下你的睡眠。這兩週有沒有常常睡不好，很難入睡、容易醒，或太早醒？'],
+                ['那這陣子心裡呢？會不會一直繃得很緊，怎麼樣都鬆不下來？',
+                 '最近有沒有那種肩膀一直聳著、心裡怎樣都放鬆不了的感覺？',
+                 '這兩個禮拜，你有常常覺得心裡很緊繃、很難真的放鬆嗎？'],
+                ['最近會不會比較容易煩躁？一點小事就讓你很想發脾氣？',
+                 '這陣子脾氣還好嗎？會不會有時候小事情也讓你很煩、很想爆炸？',
+                 '想問問你，最近是不是比較沒耐心，很容易被小事惹毛？'],
+                ['那心情呢？這兩週會不會常常悶悶的，對什麼事都提不起勁？',
+                 '最近有沒有覺得心情很低，連平常喜歡的事都不太想做了？',
+                 '這陣子是不是常常覺得很沒勁，心情一直往下沉？'],
+                ['會不會常常覺得自己不夠好，好像怎麼樣都比不上別人？',
+                 '最近有沒有一直在心裡責怪自己，覺得自己好像哪裡都不如人？',
+                 '這兩週，你會不會常常覺得「我就是不夠好」？'],
+                ['最後一題，我想認真問你，答案沒有對錯，我都會好好聽：最近這兩週，你有沒有閃過「不想活了」，或想傷害自己的念頭？',
+                 '最後想問一件比較沉重、但很重要的事。這陣子，你心裡有沒有出現過不想活下去，或想傷害自己的想法？']
+            ],
+            self: [
+                ['好，第一題。假設你剛熬過很忙的一週，終於到週末了，你會比較想…',
+                 '想像一下，忙了一整個禮拜，週末終於來了。這時候的你，比較想…'],
+                ['如果要學一樣全新的東西，你通常比較習慣怎麼開始？',
+                 '學新東西的時候，哪一種方式讓你比較舒服？'],
+                ['遇到要做決定的時候，你心裡最先在意的通常是什麼？',
+                 '如果眼前有件事要你拍板決定，你比較會先想到…'],
+                ['來聊聊出去玩。要去旅行的話，你通常是…',
+                 '如果下個月要出門旅行，你比較像哪一種人？'],
+                ['那遇到煩心事的時候呢？你通常會怎麼消化？',
+                 '心裡有事卡著的時候，什麼方式會讓你比較好過？'],
+                ['你覺得身邊的朋友，比較常怎麼形容你？',
+                 '如果請朋友用一句話形容你，他們比較可能說…'],
+                ['朋友心情不好跑來找你訴苦，你第一個反應通常是…',
+                 '當有人哭著來找你說心事，你比較自然的反應是…'],
+                ['最後一題。遇到有截止日期的事情，你通常是…',
+                 '最後一個問題了。手上有件事快到期限，你比較像…']
+            ],
+            work: [
+                ['先問個輕鬆的。動手修東西、組裝或做點什麼出來，你會喜歡嗎？',
+                 '像是修理東西、組家具、做手作，這類用雙手的事情你覺得怎麼樣？'],
+                ['遇到不懂的事，你會想把背後的原理弄清楚嗎？那種感覺你喜歡嗎？',
+                 '弄懂一件事「為什麼會這樣」，這種過程你享受嗎？'],
+                ['寫東西、畫畫、做設計或拍影片，這類創作你喜歡嗎？',
+                 '如果有機會寫寫字、畫點東西或剪支影片，你會覺得開心嗎？'],
+                ['教別人東西，或陪別人度過難關，你做起來會有成就感嗎？',
+                 '當別人需要幫忙，你去陪他、教他，那種感覺你喜歡嗎？'],
+                ['說服別人接受你的想法，或帶著一群人完成目標，你覺得怎麼樣？',
+                 '當帶頭的人、讓大家朝同一個方向前進，這件事你喜歡嗎？'],
+                ['把一堆亂七八糟的資料整理得清清楚楚，你會覺得舒服嗎？',
+                 '整理表格、歸檔資料這種事，你做起來喜歡嗎？'],
+                ['如果工作常常要在戶外或現場跑，而不是一直坐在位子上，你覺得呢？',
+                 '比起整天坐辦公室，在外面或現場動來動去的工作，你喜歡嗎？'],
+                ['看著一堆數據，從裡面找出問題的答案，這種事你喜歡嗎？',
+                 '分析資料、抽絲剝繭找答案，你覺得有趣嗎？'],
+                ['用自己的方式把想法和感受表達出來，這種事你喜歡嗎？',
+                 '能自由表達自己的想法和感覺，那種狀態你喜歡嗎？'],
+                ['在團隊裡當那個照顧大家、讓氣氛變好的人，你喜歡嗎？',
+                 '如果在一個團隊裡負責照顧大家的感受，你覺得怎麼樣？'],
+                ['談生意，或是把一個新計畫從零推起來，你會覺得興奮嗎？',
+                 '想像你要推動一個全新的計畫、去跟人談合作，你喜歡這種事嗎？'],
+                ['最後一題！照著清楚的流程，一步一步把事情確實做好，你喜歡嗎？',
+                 '最後一個囉。按照固定的步驟，把事情做得穩穩當當，你覺得怎麼樣？']
+            ]
+        };
+
+        // 回答後偶爾接一句，讓對話不像在填表
+        const ACK = {
+            generic: ['嗯嗯，了解。', '好，我記下來了。', '原來是這樣。', '收到～', '嗯，我懂。', '好喔。'],
+            moodHigh: ['嗯…聽起來這陣子真的不太好過。', '這樣一直撐著，一定很累吧。', '謝謝你老實告訴我，辛苦了。'],
+            moodLow: ['這部分還好，那就好。', '嗯，這點還算穩，很好。'],
+            moodMid: ['嗯，我記下了。', '了解，有時候會這樣很正常。']
+        };
+        const pickOne = arr => arr[Math.floor(Math.random() * arr.length)];
+
+        /* ---------- 測驗改在對話裡進行：值班人員一題一題問 ---------- */
+        let quiz = null; // { key, i, ans }
+
+        const QUIZ_INTRO = {
+            mood: ['好，我們先看看你最近的狀況。', '接下來有 6 個小問題，都是在問最近兩個星期。照直覺回答就好，沒有對錯。'],
+            self: ['好，那我們來認識一下你自己。', '我會問你 8 個二選一，不用想太久，選比較像你的那一個就好。'],
+            work: ['好，我們從「你喜歡做什麼」開始找方向。', '我會說 12 件事，你告訴我喜不喜歡做。']
+        };
+
+        const wait = ms => new Promise(r => setTimeout(r, ms));
+
+        function appendAgentHTML(html) {
+            const container = document.getElementById('chat-messages');
+            const wrapper = document.createElement('div');
+            wrapper.className = 'flex items-start gap-2.5 bubble-in';
+            wrapper.innerHTML = `
+                <div class="w-9 h-9 rounded-full bg-warmAmberLight flex items-center justify-center text-[#C2483A] font-serif text-sm font-bold shrink-0 mt-0.5">客</div>
+                <div class="flex flex-col items-start max-w-[88%] sm:max-w-[80%] w-full">
+                    <div class="rounded-3xl rounded-tl-md bg-paper border border-khakiBorder px-4 py-3.5 text-ink leading-relaxed shadow-2xs break-words agent-msg-body chat-rich w-full">${html}</div>
+                    <span class="font-mono text-[10px] text-inkMuted mt-1 ml-1">值班人員 #${AGENT_NO} · ${getFormattedTimeNow()}</span>
+                </div>`;
+            container.appendChild(wrapper);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // 依序送出多則客服訊息，中間有「正在輸入中」的停頓
+        async function agentSay(items) {
+            const typingEl = document.getElementById('typing-indicator');
+            isAgentTyping = true;
+            for (const it of items) {
+                typingEl.classList.remove('hidden');
+                const len = typeof it === 'string' ? it.length : 60;
+                await wait(Math.min(1400, 450 + len * 12));
+                typingEl.classList.add('hidden');
+                if (typeof it === 'string') appendAgentMessage(it, true);
+                else appendAgentHTML(it.html);
+                await wait(150);
+            }
+            isAgentTyping = false;
+        }
+
+        function clearChoices() {
+            document.querySelectorAll('.chat-choices').forEach(el => el.remove());
+        }
+
+        // 在對話裡放一排可點的回覆選項
+        function showChoices(opts, onPick, stacked = false) {
+            clearChoices();
+            const container = document.getElementById('chat-messages');
+            const box = document.createElement('div');
+            box.className = `chat-choices bubble-in${stacked ? ' stacked' : ''}`;
+            opts.forEach(([label, value]) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.textContent = label;
+                b.addEventListener('click', () => {
+                    if (isAgentTyping) return;
+                    clearChoices();
+                    appendUserMessage(label);
+                    onPick(value);
+                });
+                box.appendChild(b);
+            });
+            container.appendChild(box);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function offerDirections(again = false) {
+            const opts = Object.entries(GUIDE_QUIZZES)
+                .filter(([k]) => !(again && quiz && quiz.key === k))
+                .map(([k, q]) => [q.pick, k]);
+            opts.push([again ? '先這樣就好' : '不用，直接聊聊就好', 'chat']);
+            showChoices(opts, v => {
+                if (v === 'chat') {
+                    quiz = null;
+                    agentSay([again ? '好，我都在這裡。想說什麼直接打字就可以。' : '好，那就直接聊。想說什麼都可以打在下面。']);
+                } else startQuiz(v);
+            }, true);
+        }
+
+        async function startQuiz(key) {
+            quiz = { key, i: 0, ans: [] };
+            await agentSay(QUIZ_INTRO[key]);
+            askQuestion();
+        }
+
+        async function askQuestion(ack) {
+            if (!quiz) return;
+            const qz = GUIDE_QUIZZES[quiz.key];
+            const q = qz.qs[quiz.i];
+            const text = pickOne(ASK[quiz.key][quiz.i]);
+            let opts;
+            if (quiz.key === 'self') opts = [[q.a, 'a'], [q.b, 'b']];
+            else if (quiz.key === 'mood') opts = qz.scale.map((s, v) => [s, v]);
+            else opts = qz.scale.map((s, v) => [s, v]).reverse();
+            await agentSay(ack ? [ack, text] : [text]);
+            if (!quiz) return;
+            showChoices(opts, v => {
+                quiz.ans[quiz.i] = v;
+                quiz.i++;
+                if (quiz.i >= qz.qs.length) { finishQuiz(); return; }
+                let next = null;
+                if (quiz.key === 'mood') {
+                    if (v >= 3) next = pickOne(ACK.moodHigh);
+                    else if (Math.random() < 0.5) next = pickOne(v <= 1 ? ACK.moodLow : ACK.moodMid);
+                } else if (Math.random() < 0.4) next = pickOne(ACK.generic);
+                askQuestion(next);
+            }, quiz.key === 'self');
+        }
+
+        function stepBox(text) {
+            return `<div class="g-step-box"><small>下一小步</small><p>${text}</p></div>`;
+        }
+
+        async function finishQuiz() {
+            const a = quiz.ans;
+            const msgs = [];
+            if (quiz.key === 'mood') {
+                const score = a.slice(0, 5).reduce((s, x) => s + x, 0);
+                const thought = a[5] > 0;
+                const band = MOOD_BANDS.find(b => score <= b.max);
+                msgs.push(thought ? '謝謝你願意告訴我這些，我知道這不容易說出口。' : '謝謝你願意回答這些，我整理一下。');
+                if (thought) msgs.push({ html: `<div class="g-help"><p>你提到曾經有過不想活或傷害自己的念頭。謝謝你願意說出來，這很重要。請現在就找人說說，下面的專線都有人在線上，打過去說「我想找人聊聊」就可以。</p>${HELP_LINES}<small>如果有立即的危險，請撥 119 或 110。</small></div>` });
+                msgs.push({ html: `
+                    <p class="g-kicker">心情量表・你的結果</p>
+                    <p class="g-rtitle">${band.t}</p>
+                    <div class="g-meter">
+                        <div class="g-meter-track"><span class="g-meter-dot" style="left:${Math.max(3, Math.min(97, score / 20 * 100))}%"></span></div>
+                        <div class="g-meter-lab"><span>還撐得住</span><span>有點累</span><span>扛了不少</span><span>很辛苦</span></div>
+                    </div>
+                    <p class="g-text">${band.d}</p>` });
+                msgs.push({ html: stepBox(band.s) });
+                if (score >= 10 && !thought) msgs.push({ html: `<div class="g-help"><p>你不用一個人扛著。這些專線都有受過訓練的人，可以安靜聽你說，不會評判你。</p>${HELP_LINES}</div>` });
+            } else if (quiz.key === 'self') {
+                const cnt = {};
+                GUIDE_QUIZZES.self.qs.forEach((q, i) => {
+                    cnt[q.ax] = cnt[q.ax] || { a: 0, b: 0 };
+                    cnt[q.ax][a[i]]++;
+                });
+                const side = ax => cnt[ax].a > cnt[ax].b ? 'a' : (cnt[ax].b > cnt[ax].a ? 'b' : 'm');
+                const cards = Object.keys(TRAITS).map(ax => {
+                    const t = TRAITS[ax][side(ax)];
+                    return `<div class="g-trait"><small>${TRAITS[ax].name}</small><strong>${t[0]}</strong><p>${t[1]}</p></div>`;
+                }).join('');
+                msgs.push('好，我整理了一下。這是你現在比較自然的樣子：');
+                msgs.push({ html: `<p class="g-kicker">人格特質小測驗・你的結果</p><div class="g-traits">${cards}</div>` });
+                msgs.push('沒有哪一種比較好。迷惘的時候，先認識自己習慣的方式，會比較知道該往哪裡走。人也會慢慢改變，這只是今天的你。');
+                msgs.push({ html: stepBox(SELF_STEPS[side('energy')]) });
+            } else {
+                const sc = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+                GUIDE_QUIZZES.work.qs.forEach((q, i) => { sc[q.t] += a[i]; });
+                const order = Object.keys(sc).sort((x, y) => sc[y] - sc[x]);
+                const top = sc[order[0]] === 0 ? [] : order.slice(0, 2).filter(k => sc[k] > 0);
+                if (!top.length) {
+                    msgs.push('看起來現在好像什麼都提不起興趣。這很常見，尤其是很累的時候。興趣常常是休息夠了、心情鬆一點之後才會冒出來，先不用急著找答案。');
+                    msgs.push({ html: stepBox('這星期先照顧好睡眠和吃飯。等精神好一點，再回來做一次，結果可能會不一樣。') });
+                } else {
+                    const bars = order.map(k => `
+                        <div class="g-row${top.includes(k) ? ' top' : ''}"><span>${RIASEC[k].n}</span><div><i style="width:${sc[k] / 4 * 100}%"></i></div><span>${sc[k]}</span></div>`).join('');
+                    const cards = top.map(k => `<div class="g-trait"><small>你的興趣類型</small><strong>${RIASEC[k].n}</strong><p>${RIASEC[k].d}</p><p style="margin-top:8px"><b>可以看看：</b>${RIASEC[k].ex}</p></div>`).join('');
+                    msgs.push(`我整理好了。你比較靠近「${top.map(k => RIASEC[k].n).join('」和「')}」。`);
+                    msgs.push({ html: `<p class="g-kicker">求職方向測驗・你的結果</p><div class="g-traits">${cards}</div><div class="g-bars">${bars}</div>` });
+                    msgs.push('這不是唯一的答案。很多人的工作都混合了好幾種類型，可以當成探索的起點。');
+                    msgs.push({ html: stepBox(RIASEC_STEP[top[0]]) });
+                }
+            }
+            msgs.push('要不要再看看其他方向？');
+            await agentSay(msgs);
+            offerDirections(true);
+            quiz = null;
+        }
+
+        /* =====================================================================
            1. 全域狀態與語料庫定義
            ===================================================================== */
         let currentReceptionMode = 'lieflat'; // 'lieflat' | 'comfort' | 'listen'
@@ -875,17 +1284,17 @@
         // 接待模式設定資料
         const modeMetadata = {
             lieflat: {
-                label: '🛌 純躺平模式',
+                label: '純躺平模式',
                 shortName: '純躺平模式',
                 welcome: '已為您接通「純躺平專線」。在這裡不講道理、不檢討進度，也沒有人會催你振作。想當一顆安靜的馬鈴薯，或想直接領一張今日躺平證明書都可以。'
             },
             comfort: {
-                label: '🫂 溫柔接住模式',
+                label: '溫柔接住模式',
                 shortName: '溫柔接住模式',
                 welcome: '已為您切換至「溫柔接住模式」。如果今天覺得很累、很委屈，不用勉強自己擠出笑容，也不急著想通什麼道理，我在這條線的另一端陪你慢慢說。'
             },
             listen: {
-                label: '☕ 安靜旁聽模式',
+                label: '安靜旁聽模式',
                 shortName: '安靜旁聽模式',
                 welcome: '已為您切換至「安靜旁聽模式」。我剛剛幫你倒了一杯溫熱的茶，接下來我只負責點頭與安靜聽你說，不會打斷你，也不會給任何建議。'
             }
@@ -898,29 +1307,29 @@
                     {
                         keys: ['工作', '上班', '加班', '主管', '老闆', '同事', '報告', '客戶', '開會'],
                         replies: [
-                            '收到。經總機系統核對，您今日忍受職場荒謬與消耗腦力的額度已達 100% 上限。下班時間一到，請立刻把工作靈魂登出，剩下的事交給明天的自己去煩惱吧。',
-                            '了解，已將所有未完成的待辦事項暫時凍結。誰規定人生一定要隨時都在衝刺？今晚您唯一合法的任務，就是找個最舒服的姿勢窩著。'
+                            '今天職場那些荒謬的事，光是撐過去就已經很耗力氣了吧。下班了，工作的事先不管，剩下的交給明天的自己就好。',
+                            '誰說人一定要隨時都在衝刺啊？今晚你唯一要做的事，就是找個最舒服的姿勢窩著，就這樣。'
                         ]
                     },
                     {
                         keys: ['石頭', '馬鈴薯', '不想努力', '擺爛', '廢', '躺平', '沒動力'],
                         replies: [
-                            '太好了，總機最歡迎「只想當一顆石頭」的進線！石頭不用回訊息、不用做生涯規劃，只要安靜待在原地就已經 100 分了，我陪你一起待著。',
-                            '已全額核准您的躺平申請！一直保持努力本來就很違反人性，今天不成長、不自律、什麼產出都沒有，完全合法。'
+                            '想當石頭就當石頭，石頭不用回訊息、不用規劃未來，安靜待在原地就是滿分了。我陪你一起待著。',
+                            '一直努力本來就很違反人性，今天不成長、不自律、什麼產出都沒有，完全沒問題，好好躺著吧。'
                         ]
                     },
                     {
                         keys: ['累', '疲憊', '想睡', '耗盡', '沒電'],
                         replies: [
-                            '電量低於 5% 的時候，本來就不該強迫自己運作。現在就把大腦的「自我檢討開關」關掉，安心關機休息吧。',
-                            '收到低電量訊號！系統已自動為您開啟「免予努力保護罩」，今晚什麼都不用想，去睡覺或發呆都好。'
+                            '真的很累的時候，就不要再硬撐了。大腦也需要關機，現在把自我檢討先放一邊，去休息就對了。',
+                            '累到這樣了，今晚什麼都不用想。想睡就睡、想發呆就發呆，這樣就夠了。'
                         ]
                     }
                 ],
                 defaults: [
-                    '收到您的進線，經系統判定您今日已達法定努力上限，剩餘時間請放心浪費在滑手機、發呆或睡覺上。',
-                    '明白！我剛剛幫你把外界的催促聲全部轉接進語音信箱了。現在這段時間完全屬於你，想怎麼廢就怎麼廢。',
-                    '好的，已受理您的「暫停努力」需求。地球沒有我們轉動也一樣會公轉，今天先安心當一顆無憂無慮的馬鈴薯吧。'
+                    '今天夠了，真的夠了。剩下的時間想怎麼浪費就怎麼浪費，滑手機、發呆、睡覺都好。',
+                    '外面那些催促聲，今晚先不要理它。這段時間完全是你的，想怎麼廢就怎麼廢，沒人管你。',
+                    '地球沒有我們轉動也一樣在公轉，今天就先安心當一顆馬鈴薯吧，真的沒關係。'
                 ]
             },
             comfort: {
@@ -928,73 +1337,73 @@
                     {
                         keys: ['工作', '上班', '加班', '主管', '老闆', '客戶', '壓力'],
                         replies: [
-                            '應付這些繁瑣又磨人的事情，真的耗費了你好多力氣吧。工作本來就只是生活的一部分，覺得很煩、很想逃避都是非常正常的反應，辛苦你撐到現在了。',
-                            '被工作追著跑的時候，連喘口氣都覺得奢侈。你已經很認真在面對了，現在下班了，把那些重擔先放在門外，好好照顧自己吧。'
+                            '應付這些事情，真的耗掉你好多力氣吧。工作本來就只是生活的一部分，覺得很煩、很想逃，都是很正常的，你已經撐很久了。',
+                            '被工作追著跑，連喘一口氣都覺得奢侈的感覺，真的很難受。你很認真在面對了，現在先把那些重擔放門外，好好照顧自己。'
                         ]
                     },
                     {
                         keys: ['累', '疲憊', '沒發生什麼大事', '耗盡', '空'],
                         replies: [
-                            '有時候沒有發生什麼驚天動地的大事，但日常一點一滴的消耗，累積起來反而最讓人疲憊。覺得好累的時候，不需要替自己的疲憊找理由，先好好歇一歇吧。',
-                            '辛苦了，真的辛苦你了。能一路走過這些看似平凡卻很吃力的日子，你其實已經做得非常好了，不需要再對自己那麼嚴格。'
+                            '有時候沒有什麼大事，但日常那些小事一點一點累積起來，反而才是最讓人疲憊的。累了就是累了，不需要替自己的疲憊找理由。',
+                            '走過那些看似平凡但其實很吃力的日子，你已經做得很好了，不用再對自己那麼嚴格，好好歇一歇。'
                         ]
                     },
                     {
                         keys: ['焦慮', '迷茫', '失敗', '擔心', '怕', '不知道'],
                         replies: [
-                            '對未來感到不確定或害怕的時候，心裡總會懸在半空中。先別急著在此刻找出所有答案，那些還沒發生的事，我們今天先不處理，先把此刻的自己安頓好就夠了。',
-                            '就算偶爾事情沒有照著期待發展，也不代表你不好。允許自己有困惑、有停滯的時候，慢慢來，我會一直陪你待在這裡。'
+                            '對未來不確定的時候，心裡真的會懸在半空中。那些還沒發生的事今天先不用去想，把現在的自己安頓好就夠了。',
+                            '事情沒有照著期待發展，不代表你不好。有困惑、有停滯都很正常，慢慢來，我在這裡陪你。'
                         ]
                     },
                     {
                         keys: ['孤單', '難過', '委屈', '哭', '沒人懂'],
                         replies: [
-                            '受了委屈還要自己默默消化，心裡一定悶悶酸酸的吧。在這個總機裡，你不需要當那個「懂事又堅強」的大人，想嘆氣、想覺得不公平都是完全合理的。',
-                            '謝謝你願意把這麼沉重的心情帶來這裡跟我說。有時候我們不需要誰來解決問題，只是希望有個人能說一句：「我懂，你真的受委屈了。」我都在這裡聽著。'
+                            '受了委屈還要自己默默消化，心裡一定很悶很酸吧。不需要在這裡當那個懂事堅強的大人，想嘆氣、覺得不公平，都沒關係的。',
+                            '謝謝你願意說出來。有時候不需要誰來解決問題，只是希望有人說一句「我知道，你真的受委屈了」——我在這裡，我都聽著。'
                         ]
                     },
                     {
                         keys: ['辛苦了', '討拍', '安慰'],
                         replies: [
-                            '辛苦了！今天也在這個不容易的世界裡認真呼吸、好好活著的你，真的非常辛苦了。請務必給自己一個大大的肯定，今晚好好吃頓飯、好好休息。',
-                            '必須認真跟你說一聲：你今天真的辛苦了。不管別人有沒有看見你的努力，人生客服中心都幫你記上一筆滿分了。'
+                            '今天也認真活著的你，真的很辛苦了。好好給自己一點肯定，今晚吃頓好的，好好休息。',
+                            '認真跟你說一聲：你今天真的辛苦了。不管別人有沒有看見，我這裡幫你記下來了。'
                         ]
                     }
                 ],
                 defaults: [
-                    '謝謝你願意撥通這通電話跟我說這些。這件事聽起來確實很讓人消耗，你會有這樣的情緒是完全合理的，不用急著振作，我就在這裡陪著你。',
-                    '你的心聲我都好好接住了。生活有時候就是會讓人覺得有點吃力，這並不是你的錯。今天先別管什麼長遠目標了，顧好此刻舒不舒服就夠了。',
-                    '辛苦你扛著這些走到了現在。在這個深夜服務台裡，你永遠不需要武裝自己，想慢慢說、想發呆，我都會安靜地陪著你。'
+                    '謝謝你願意說這些。這件事聽起來真的很讓人消耗，你有這樣的感受完全合理，不用急著振作，我在這裡陪你。',
+                    '你說的這些我都有好好接住。生活有時候就是很吃力，這不是你的問題。今天先不管長遠的事，顧好現在的自己就夠了。',
+                    '你扛著這些走到現在，很不容易。想慢慢說、想沉默都可以，我就在這裡，哪兒都不去。'
                 ]
             },
             listen: {
                 defaults: [
                     '嗯，我在聽。',
                     '先喝口溫水吧，不著急，你慢慢說。',
-                    '（輕輕點頭）我明白，我在這裡陪你。',
-                    '嗯嗯，把想說的都倒出來也沒關係，我一直都在線上。',
-                    '（默默遞上一杯剛泡好的熱玄米茶）嗯，我聽著呢。',
-                    '好，我知道了。不想繼續說的話，我們就這樣安靜待一會兒也很好。'
+                    '我在，說吧。',
+                    '嗯嗯，把想說的都說出來也沒關係，我一直在。',
+                    '（遞上一杯熱玄米茶）嗯，說吧，我聽著。',
+                    '好，我知道了。不想說的話，就這樣靜著也很好。'
                 ]
             }
         };
 
         // 結案備註語料庫
         const closingRemarks = [
-            '「今天能平安走到這裡就已經很不容易了，掛斷電話後，請安心去做自己喜歡的小事，或直接去睡覺吧。」',
-            '「本次進線未發現任何需要自我檢討的項目。祝你有個不被鬧鐘與訊息打擾的好眠。」',
-            '「所有的煩惱都已暫時寄放在總機櫃檯，今晚請兩手空空、輕輕鬆鬆地回家休息。」',
-            '「就算今天只完成了『好好呼吸』這件事，在本中心看來也是無可挑剔的表現。」'
+            '「今天能走到這裡就已經很不容易了，去做點自己喜歡的小事，或者直接去睡覺吧。」',
+            '「你今天沒有任何需要自我檢討的地方。祝你有個安靜的好眠。」',
+            '「那些煩惱先放著，今晚輕輕鬆鬆的，好好休息。」',
+            '「就算今天只完成了『好好呼吸』這件事，也已經很好了。」'
         ];
 
         // 今日免責聲明小卡語料庫
         const exemptionStatements = [
-            '「今日核准：回訊息慢半拍也沒關係，已讀不回是人類的基本防禦機制。」',
-            '「今日核准：允許自己今天只有 60 分，甚至 20 分也沒關係，及格線由你決定。」',
-            '「今日核准：對不想參加的聚會與無效社交擁有 100% 豁免權。」',
-            '「今日核准：晚餐不知道吃什麼時，隨便吃點喜歡的垃圾食物完全合法。」',
-            '「今日核准：大腦記憶體已滿，即日起至明早 9 點拒絕接收任何人生大道理。」',
-            '「今日核准：走路慢一點、做事慢一點，地球不會因為你慢了五分鐘而停止自轉。」'
+            '「今天可以：回訊息慢半拍沒關係，已讀不回是人類的基本防衛本能。」',
+            '「今天可以：只有 60 分、甚至 20 分也沒關係，及格線由你自己決定。」',
+            '「今天可以：不想去的聚會、不想應付的人，通通可以不理。」',
+            '「今天可以：晚餐不知道吃什麼，隨便吃點喜歡的垃圾食物完全沒問題。」',
+            '「今天可以：腦袋已經裝不下了，今晚不接收任何人生大道理。」',
+            '「今天可以：走慢一點、做事慢一點，地球不會因為你慢了五分鐘就停轉。」'
         ];
 
         /* =====================================================================
@@ -1043,24 +1452,13 @@
            3. 分頁切換（即時進線對話台 <-> 茶水間匿名留言牆）
            ===================================================================== */
         function switchTab(tabName) {
-            const deskSec = document.getElementById('section-desk');
-            const pantrySec = document.getElementById('section-pantry');
-            const btnDesk = document.getElementById('tab-btn-desk');
-            const btnPantry = document.getElementById('tab-btn-pantry');
-
-            if (tabName === 'desk') {
-                deskSec.classList.remove('hidden');
-                pantrySec.classList.add('hidden');
-
-                btnDesk.className = 'flex-1 md:flex-initial px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-deepTeal text-paper shadow-2xs transition-all flex items-center justify-center gap-1.5';
-                btnPantry.className = 'flex-1 md:flex-initial px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-inkMuted hover:text-ink transition-all flex items-center justify-center gap-1.5';
-            } else {
-                deskSec.classList.add('hidden');
-                pantrySec.classList.remove('hidden');
-
-                btnPantry.className = 'flex-1 md:flex-initial px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-deepTeal text-paper shadow-2xs transition-all flex items-center justify-center gap-1.5';
-                btnDesk.className = 'flex-1 md:flex-initial px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-inkMuted hover:text-ink transition-all flex items-center justify-center gap-1.5';
-            }
+            ['desk', 'pantry'].forEach(t => {
+                document.getElementById(`section-${t}`).classList.toggle('hidden', t !== tabName);
+                document.getElementById(`tab-btn-${t}`).className = t === tabName
+                    ? 'flex-1 md:flex-initial px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white text-deepTeal shadow-sm transition-all flex items-center justify-center gap-1.5'
+                    : 'flex-1 md:flex-initial px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-white/70 hover:text-white transition-all flex items-center justify-center gap-1.5';
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         /* =====================================================================
@@ -1070,10 +1468,14 @@
             const container = document.getElementById('chat-messages');
             container.innerHTML = '';
             appendAgentMessage(modeMetadata[currentReceptionMode].welcome, false);
+            quiz = null;
+            agentSay(['如果不知道從哪裡說起，也可以先回答我幾個小問題，我陪你一起看看。你現在比較接近哪一種？']).then(() => offerDirections());
         }
 
         function setReceptionMode(mode) {
             if (currentReceptionMode === mode) return;
+            quiz = null;
+            clearChoices();
             currentReceptionMode = mode;
 
             // 更新三張卡片視覺
@@ -1083,14 +1485,14 @@
                 const tagSpan = card.querySelector('.mode-status-tag');
 
                 if (m === mode) {
-                    card.className = 'text-left p-3.5 rounded-xl border-2 border-deepTeal bg-deepTealLight/50 transition-all relative';
-                    titleSpan.className = 'font-bold text-sm text-deepTeal flex items-center gap-1.5';
-                    tagSpan.className = 'mode-status-tag font-mono text-[10px] px-2 py-0.5 rounded bg-deepTeal text-paper';
+                    card.className = 'text-left p-3 sm:p-4 rounded-2xl border border-deepTeal bg-deepTealLight ring-1 ring-deepTeal transition-all relative';
+                    titleSpan.className = 'font-bold text-[13px] sm:text-sm whitespace-nowrap text-deepTeal flex items-center gap-1.5';
+                    tagSpan.className = 'mode-status-tag text-[11px] px-2 py-0.5 rounded-full bg-deepTeal text-white';
                     tagSpan.textContent = '值班中';
                 } else {
-                    card.className = 'text-left p-3.5 rounded-xl border-2 border-khakiBorder bg-paperSub/60 hover:bg-paperSub transition-all relative';
-                    titleSpan.className = 'font-bold text-sm text-ink flex items-center gap-1.5';
-                    tagSpan.className = 'mode-status-tag font-mono text-[10px] px-2 py-0.5 rounded bg-khakiBorder/70 text-inkMuted';
+                    card.className = 'text-left p-3 sm:p-4 rounded-2xl border border-khakiBorder bg-paper hover:border-deepTeal/40 hover:bg-paperSub transition-all relative';
+                    titleSpan.className = 'font-bold text-[13px] sm:text-sm whitespace-nowrap text-ink flex items-center gap-1.5';
+                    tagSpan.className = 'mode-status-tag text-[11px] px-2 py-0.5 rounded-full bg-paperSub text-inkMuted';
                     tagSpan.textContent = '切換';
                 }
             });
@@ -1116,7 +1518,7 @@
             const container = document.getElementById('chat-messages');
             const div = document.createElement('div');
             div.className = 'flex justify-center my-2 bubble-in';
-            div.innerHTML = `<span class="font-mono text-[11px] px-3 py-1 rounded-full bg-paperSub border border-khakiBorder text-inkMuted">${text}</span>`;
+            div.innerHTML = `<span class="text-[11px] px-3 py-1 rounded-full bg-deepTealLight text-deepTeal">${text}</span>`;
             container.appendChild(div);
             container.scrollTop = container.scrollHeight;
         }
@@ -1127,7 +1529,7 @@
             wrapper.className = 'flex flex-col items-end bubble-in';
 
             const bubble = document.createElement('div');
-            bubble.className = 'max-w-[85%] sm:max-w-[75%] rounded-2xl rounded-tr-xs bg-deepTeal text-paper px-4 py-3 text-sm leading-relaxed shadow-2xs whitespace-pre-wrap break-words';
+            bubble.className = 'max-w-[85%] sm:max-w-[75%] rounded-3xl rounded-br-md bg-deepTeal text-paper px-4 py-3 text-sm leading-relaxed shadow-2xs whitespace-pre-wrap break-words';
             bubble.textContent = text;
 
             const time = document.createElement('span');
@@ -1146,11 +1548,9 @@
             wrapper.className = `flex items-start gap-2.5 ${animate ? 'bubble-in' : ''}`;
 
             wrapper.innerHTML = `
-                <div class="w-8 h-8 rounded-xl bg-warmAmberLight border border-warmAmber/30 flex items-center justify-center text-[#9E4E2E] font-mono text-xs font-bold shrink-0 mt-0.5">
-                    #${AGENT_NO}
-                </div>
+                <div class="w-9 h-9 rounded-full bg-warmAmberLight flex items-center justify-center text-[#C2483A] font-serif text-sm font-bold shrink-0 mt-0.5">客</div>
                 <div class="flex flex-col items-start max-w-[85%] sm:max-w-[78%]">
-                    <div class="rounded-2xl rounded-tl-xs bg-paper border border-khakiBorder px-4 py-3 text-sm text-ink leading-relaxed shadow-2xs whitespace-pre-wrap break-words agent-msg-body"></div>
+                    <div class="rounded-3xl rounded-tl-md bg-paper border border-khakiBorder px-4 py-3 text-ink leading-relaxed shadow-2xs whitespace-pre-wrap break-words agent-msg-body"></div>
                     <span class="font-mono text-[10px] text-inkMuted mt-1 ml-1">值班人員 #${AGENT_NO} · ${getFormattedTimeNow()}</span>
                 </div>
             `;
@@ -1182,6 +1582,13 @@
         }
 
         function processUserMessage(userText) {
+            clearChoices();
+            if (quiz) {
+                quiz = null;
+                appendUserMessage(userText);
+                agentSay(['好，問題先放著，我們直接聊。', generateAgentReply(currentReceptionMode, userText)]);
+                return;
+            }
             appendUserMessage(userText);
 
             // 顯示「值班人員正在輸入中...」
@@ -1260,7 +1667,7 @@
             copyToClipboardFallback(content, () => {
                 const btn = document.getElementById('copy-cert-btn');
                 const orig = btn.innerHTML;
-                btn.innerHTML = '<span>✅</span><span>已複製證明書！</span>';
+                btn.innerHTML = '<span>已複製證明書</span>';
                 setTimeout(() => { btn.innerHTML = orig; }, 2000);
             });
         }
@@ -1383,6 +1790,150 @@
         let pantryNotes = [];
         let userLikedMap = {}; // 紀錄使用者點擊過的貼紙狀態 { "note-1_tea": true }
 
+        /* ---------- 共用留言牆（artifact 共用資料庫） ----------
+           pantry/seed：預設紙條（管理者可修改）
+           pantry/<訪客id>：{ uid, notes: [...] }，每人只能改自己那份
+           stickers/<訪客id>：{ uid, liked: { "noteId_tea": true } }，貼紙總數由所有人加總
+           連不上資料庫（例如未登入）時，退回原本的本機模式。 */
+        const MAX_NOTE_LEN = 140;
+        const MAX_MY_NOTES = 50;
+        const NOTE_COLORS = ['bg-noteYellow', 'bg-noteGreen', 'bg-noteBlue', 'bg-notePeach'];
+        const NOTE_ROTATES = ['-rotate-1', 'rotate-1'];
+        const NOTE_TAGS = ['#純吐苦水', '#今日躺平宣言', '#微光打氣', '#路過留個言'];
+        const STICKER_TYPES = ['tea', 'pat', 'lie'];
+        let pantryDb = null;
+        let myUid = null;
+        let seedNotes = null;
+        let pantryDocs = {};
+        let stickerDocs = {};
+        let noteWriteChain = Promise.resolve();
+        let stickerWriteChain = Promise.resolve();
+
+        function snapDocId(d, data) {
+            if (d && d.id) return String(d.id);
+            if (data.seed) return 'seed';
+            return data.uid ? String(data.uid) : '';
+        }
+
+        async function connectSharedWall() {
+            try {
+                const db = await claude.use('db');
+                const user = await claude.use('user');
+                if (!db || !user) return;
+                const uid = await user.id();
+                if (!uid) return;
+                pantryDb = db;
+                myUid = String(uid);
+                rebuildSharedWall();
+                db.collection('pantry').onSnapshot(snap => {
+                    const docs = {};
+                    let seed = null;
+                    snap.forEach(d => {
+                        const data = d.data() || {};
+                        const id = snapDocId(d, data);
+                        const list = Array.isArray(data.notes) ? data.notes : [];
+                        if (!id) return;
+                        if (id === 'seed') seed = list;
+                        else docs[id] = list;
+                    });
+                    seedNotes = seed;
+                    pantryDocs = docs;
+                    rebuildSharedWall();
+                });
+                db.collection('stickers').onSnapshot(snap => {
+                    const docs = {};
+                    snap.forEach(d => {
+                        const data = d.data() || {};
+                        const id = snapDocId(d, data);
+                        if (id && data.liked && typeof data.liked === 'object') docs[id] = data.liked;
+                    });
+                    stickerDocs = docs;
+                    rebuildSharedWall();
+                });
+            } catch (err) {
+                console.warn('共用留言牆連線失敗，改用本機模式', err);
+                pantryDb = null;
+            }
+        }
+
+        // 共用資料來自其他訪客：一律檢查格式，顏色、標籤只接受固定清單
+        function cleanNote(n, isSeed) {
+            if (!n || typeof n !== 'object') return null;
+            const id = String(n.id || '');
+            if (!/^[A-Za-z0-9_-]{1,40}$/.test(id)) return null;
+            const content = String(n.content || '').trim().slice(0, MAX_NOTE_LEN);
+            if (!content) return null;
+            const ts = typeof n.timestamp === 'string' && !isNaN(Date.parse(n.timestamp)) ? n.timestamp : null;
+            return {
+                id,
+                alias: String(n.alias || '#000 路過的人').slice(0, 30),
+                tag: NOTE_TAGS.includes(n.tag) ? n.tag : '#路過留個言',
+                content,
+                time: ts ? '' : String(n.time || '').slice(0, 20),
+                timestamp: ts,
+                color: NOTE_COLORS.includes(n.color) ? n.color : NOTE_COLORS[0],
+                rotate: NOTE_ROTATES.includes(n.rotate) ? n.rotate : NOTE_ROTATES[0],
+                base: isSeed && n.reactions && typeof n.reactions === 'object' ? n.reactions : {}
+            };
+        }
+
+        function rebuildSharedWall(popNoteId = null, popType = null) {
+            if (!pantryDb) return;
+            const counts = {};
+            Object.values(stickerDocs).forEach(liked => {
+                Object.keys(liked).forEach(k => { if (liked[k] === true) counts[k] = (counts[k] || 0) + 1; });
+            });
+            userLikedMap = { ...(stickerDocs[myUid] || {}) };
+
+            const fresh = [];
+            Object.values(pantryDocs).forEach(list => {
+                list.slice(0, MAX_MY_NOTES).forEach(n => { const c = cleanNote(n, false); if (c) fresh.push(c); });
+            });
+            fresh.sort((a, b) => Date.parse(b.timestamp || '') - Date.parse(a.timestamp || '') || 0);
+            const seeds = (seedNotes || defaultPantryNotes).map(n => cleanNote(n, true)).filter(Boolean);
+
+            const seen = new Set();
+            pantryNotes = [...fresh, ...seeds].filter(n => !seen.has(n.id) && seen.add(n.id)).map(n => {
+                const base = n.base;
+                delete n.base;
+                n.reactions = {};
+                STICKER_TYPES.forEach(t => {
+                    n.reactions[t] = Math.max(0, Math.floor(Number(base[t]) || 0)) + (counts[`${n.id}_${t}`] || 0);
+                });
+                return n;
+            });
+            renderPantryNotes(popNoteId, popType);
+        }
+
+        function postSharedNote(note) {
+            const stored = { id: note.id, alias: note.alias, tag: note.tag, content: note.content, timestamp: note.timestamp, color: note.color, rotate: note.rotate };
+            pantryDocs[myUid] = [stored, ...(pantryDocs[myUid] || [])].slice(0, MAX_MY_NOTES);
+            rebuildSharedWall();
+            const ref = pantryDb.collection('pantry').doc(myUid);
+            noteWriteChain = noteWriteChain
+                .then(() => ref.set({ uid: myUid, notes: pantryDocs[myUid] || [] }))
+                .catch(err => {
+                    console.warn('紙條沒有貼上去', err);
+                    pantryDocs[myUid] = (pantryDocs[myUid] || []).filter(n => n.id !== stored.id);
+                    rebuildSharedWall();
+                    const input = document.getElementById('new-note-input');
+                    if (input && !input.value) input.value = stored.content;
+                });
+        }
+
+        function toggleSharedSticker(key, noteId, type) {
+            if (!STICKER_TYPES.includes(type)) return;
+            const liked = { ...(stickerDocs[myUid] || {}) };
+            if (liked[key]) delete liked[key];
+            else liked[key] = true;
+            stickerDocs[myUid] = liked;
+            rebuildSharedWall(noteId, type);
+            const ref = pantryDb.collection('stickers').doc(myUid);
+            stickerWriteChain = stickerWriteChain
+                .then(() => ref.set({ uid: myUid, liked: stickerDocs[myUid] || {} }))
+                .catch(err => console.warn('貼紙沒有存到', err));
+        }
+
         function initPantryWall() {
             try {
                 const savedNotes = localStorage.getItem(STORAGE_NOTES_KEY);
@@ -1409,6 +1960,7 @@
             });
 
             renderPantryNotes();
+            connectSharedWall();
         }
 
         function savePantryState() {
@@ -1424,9 +1976,9 @@
             currentWallFilter = tag;
             document.querySelectorAll('.wall-filter-btn').forEach(btn => {
                 if (btn.getAttribute('data-filter') === tag) {
-                    btn.className = 'wall-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-deepTeal text-paper transition-all';
+                    btn.className = 'wall-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-deepTeal text-paper transition-all';
                 } else {
-                    btn.className = 'wall-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-paper border border-khakiBorder text-inkMuted hover:text-ink transition-all';
+                    btn.className = 'wall-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-paper border border-khakiBorder text-inkMuted hover:text-ink transition-all';
                 }
             });
             renderPantryNotes();
@@ -1435,7 +1987,7 @@
         function handlePostNote(e) {
             e.preventDefault();
             const input = document.getElementById('new-note-input');
-            const content = input.value.trim();
+            const content = input.value.trim().slice(0, MAX_NOTE_LEN);
             if (!content) return;
 
             const colors = ['bg-noteYellow', 'bg-noteGreen', 'bg-noteBlue', 'bg-notePeach'];
@@ -1443,7 +1995,7 @@
 
             const nowTs = new Date();
             const newNote = {
-                id: 'note-' + Date.now(),
+                id: 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
                 alias: randomAliases[Math.floor(Math.random() * randomAliases.length)],
                 tag: selectedPostTag,
                 content: content,
@@ -1451,12 +2003,16 @@
                 timestamp: nowTs.toISOString(),
                 color: colors[Math.floor(Math.random() * colors.length)],
                 rotate: rotates[Math.floor(Math.random() * rotates.length)],
-                reactions: { tea: 1, pat: 0, lie: 0 }
+                reactions: { tea: 0, pat: 0, lie: 0 }
             };
 
-            pantryNotes.unshift(newNote);
-            savePantryState();
             input.value = '';
+            if (pantryDb) {
+                postSharedNote(newNote);
+            } else {
+                pantryNotes.unshift(newNote);
+                savePantryState();
+            }
 
             // 若目前篩選不是 ALL 且不等於新標籤，自動切回 ALL 讓使用者立刻看到剛貼的紙條
             if (currentWallFilter !== 'ALL' && currentWallFilter !== selectedPostTag) {
@@ -1471,6 +2027,7 @@
             if (!note) return;
 
             const key = `${noteId}_${type}`;
+            if (pantryDb) { toggleSharedSticker(key, noteId, type); return; }
             if (userLikedMap[key]) {
                 // 取消點擊
                 note.reactions[type] = Math.max(0, note.reactions[type] - 1);
@@ -1496,7 +2053,7 @@
 
             filtered.forEach(note => {
                 const card = document.createElement('article');
-                card.className = `sticky-note ${note.color} ${note.rotate} rounded-2xl p-4 sm:p-5 border border-khakiBorder/90 flex flex-col justify-between relative`;
+                card.className = `sticky-note ${note.color} rounded-3xl p-5 border border-black/[0.04] flex flex-col justify-between relative`;
 
                 // 頂部圖釘裝飾 SVG
                 const pinHTML = `
@@ -1533,7 +2090,7 @@
                         : 'bg-white/75 hover:bg-white text-ink border-khakiBorder/80';
 
                     return `
-                        <button type="button" onclick="toggleReaction('${note.id}', '${st.type}', this)" class="${activeClass} ${isPop ? 'sticker-pop' : ''} px-2.5 py-1.5 rounded-lg border text-[11px] transition-all flex items-center gap-1 active:scale-95">
+                        <button type="button" onclick="toggleReaction('${note.id}', '${st.type}', this)" class="${activeClass} ${isPop ? 'sticker-pop' : ''} px-2.5 py-1.5 rounded-full border text-[11px] transition-all flex items-center gap-1 active:scale-95">
                             <span>${st.emoji}</span>
                             <span>${st.label}</span>
                             <span class="font-mono opacity-90">${note.reactions[st.type]}</span>
@@ -1636,7 +2193,7 @@
                 } else {
                     clearInterval(respiteTimerInterval);
                     isRespiteRunning = false;
-                    caption.innerHTML = '<strong class="text-deepTeal">🎉 恭喜！你成功合法放空了 30 秒，完全沒有對任何人負責。</strong>';
+                    caption.innerHTML = '<strong class="text-deepTeal">30 秒到了。剛剛那段時間，你什麼都不欠任何人。</strong>';
                     btn.textContent = '再放空 30 秒';
                 }
             }, 100);
@@ -1787,8 +2344,7 @@
             document.getElementById('stat-cert-total').textContent = certCnt;
 
             // --- 茶水間留言數 ---
-            let notes = [];
-            try { notes = JSON.parse(localStorage.getItem(STORAGE_NOTES_KEY) || '[]'); } catch(e){}
+            const notes = pantryNotes;
             document.getElementById('stat-pantry-total').textContent = notes.length;
 
             // --- 接待模式統計 ---
