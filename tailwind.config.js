@@ -3,17 +3,18 @@ module.exports = Object.assign({
     theme: {
         extend: {
             colors: {
-                deskBg: '#F4F2F7',          // 暖米白紙感底色
+                deskBg: '#E7EDEB',          // 夜霧底色
                 paper: '#FFFFFF',           // 奶油白紙張
-                paperSub: '#F3F0F7',        // 次要紙卡底色
-                khakiBorder: '#E5E0EC',     // 復古卡其邊框
-                deepTeal: '#2D2443',        // 深海藍綠（深夜總機主色）
-                deepTealLight: '#ECE8F4',   // 深海藍綠淺底
-                deepTealHover: '#1F1831',
-                warmAmber: '#EE6A55',       // 暖橘燈光色
-                warmAmberLight: '#FDECE8',
-                ink: '#211D2A',             // 復古油墨深灰字
-                inkMuted: '#6C6579',        // 輔助說明灰字
+                paperSub: '#F1F5F3',        // 次要紙卡底色
+                khakiBorder: '#D3DEDA',     // 邊框
+                deepTeal: '#1C3238',        // 夜班藍綠（深夜總機主色）
+                deepTealLight: '#E1EBE8',   // 夜班藍綠淺底
+                deepTealHover: '#132328',
+                warmAmber: '#F2B544',       // 檯燈黃
+                warmAmberHover: '#E5A42E',
+                warmAmberLight: '#FCF0D4',
+                ink: '#17242A',             // 墨色主文字
+                inkMuted: '#56676B',        // 輔助說明灰字
                 stampRed: '#D3433A',        // 核准印章紅
                 noteYellow: '#FFF5D9',      // 便利貼暖黃
                 noteGreen: '#E5F3EA',       // 便利貼鼠尾草綠
@@ -23,7 +24,7 @@ module.exports = Object.assign({
             fontFamily: {
                 sans: ['"Noto Sans TC"', 'sans-serif'],
                 serif: ['"Noto Sans TC"', 'sans-serif'],
-                mono: ['"JetBrains Mono"', 'monospace'],
+                mono: ['"Noto Sans TC"', 'sans-serif'],
             }
         }
     }
