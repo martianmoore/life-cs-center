@@ -4,19 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>人生客服中心</title>
+    <meta name="claude:search" content="一個像深夜客服專線的陪伴網站：選擇接待模式後和值班人員對話，也能在對話中做心情、人格特質與求職方向小測驗。另有匿名便利貼留言牆「茶水間」與放空 30 秒小工具。夜班藍綠底色搭配檯燈黃的燈號，非醫療服務，附 1925 安心專線。">
     <!-- 預先產生的 Tailwind 樣式（不再於瀏覽器即時產生，避免跑版） -->
     <link rel="stylesheet" href="styles.css">
-    <!-- 引入 Google Fonts: Noto Sans TC、Noto Serif TC 與等寬字體 JetBrains Mono -->
+    <!-- 字體：全站思源黑體 Noto Sans TC -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
     
 
     <style>
         /* 細膩紙張微紋理背景 */
         body {
-            background: #F4F2F7;
-            color: #211D2A;
+            background: #E7EDEB;
+            color: #17242A;
             font-family: 'Noto Sans TC', sans-serif;
             overflow-x: hidden;
             -webkit-tap-highlight-color: transparent;
@@ -25,13 +26,13 @@
         /* 復古紙張卡片陰影 */
         .paper-card {
             background-color: #FFFFFF;
-            border: 1px solid #ECE8F2;
-            box-shadow: 0 1px 2px rgba(33, 29, 42, 0.04), 0 12px 32px -16px rgba(45, 36, 67, 0.14);
+            border: 1px solid #DCE5E1;
+            box-shadow: 0 1px 2px rgba(23, 36, 42, 0.05), 0 12px 32px -16px rgba(28, 50, 56, 0.16);
         }
 
         /* 虛線票券分隔線 */
         .ticket-perforation {
-            border-top: 1.5px dashed #DAD4E4;
+            border-top: 1.5px dashed #C6D3CF;
             position: relative;
         }
         .ticket-perforation::before,
@@ -42,8 +43,8 @@
             width: 16px;
             height: 16px;
             border-radius: 50%;
-            background-color: #F4F2F7;
-            border: 1px solid #E5E0EC;
+            background-color: #E7EDEB;
+            border: 1px solid #D3DEDA;
         }
         .ticket-perforation::before {
             left: -25px;
@@ -120,99 +121,121 @@
         }
         .cs-note:hover {
             transform: translateY(-3px) rotate(0deg) !important;
-            box-shadow: 0 12px 24px -6px rgba(30, 67, 76, 0.12);
+            box-shadow: 0 12px 24px -6px rgba(28, 50, 56, 0.14);
         }
 
         .cs-note { --tw-rotate: 0deg !important; }
         .agent-msg-body { font-family: "Noto Sans TC", sans-serif; font-size: 15px; line-height: 1.75; }
-        button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid #EE6A55; outline-offset: 2px; }
+        button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid #1C3238; outline-offset: 2px; }
         @media (max-width: 640px) { textarea, input { font-size: 16px !important; } }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
 
         /* ===== 找方向：引導式三步驟 ===== */
         .g-card { padding: clamp(20px, 4vw, 40px); max-width: 760px; margin: 0 auto; }
         .g-steps { display: flex; gap: 6px; list-style: none; margin: 0 0 28px; padding: 0; }
-        .g-steps li { flex: 1; display: flex; align-items: center; gap: 8px; font-size: 13px; color: #6C6579; padding-top: 10px; border-top: 3px solid #E5E0EC; }
-        .g-steps li b { width: 22px; height: 22px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 12px; background: #F3F0F7; color: #6C6579; flex: none; }
-        .g-steps li.on { color: #2D2443; font-weight: 600; border-top-color: #EE6A55; }
-        .g-steps li.on b { background: #EE6A55; color: #fff; }
-        .g-steps li.done { border-top-color: #2D2443; }
-        .g-steps li.done b { background: #2D2443; color: #fff; }
-        .g-title { font-size: clamp(22px, 3.2vw, 28px); line-height: 1.3; font-weight: 700; color: #211D2A; margin: 0; text-wrap: balance; }
-        .g-lead { color: #6C6579; font-size: 15px; margin: 8px 0 22px; }
+        .g-steps li { flex: 1; display: flex; align-items: center; gap: 8px; font-size: 13px; color: #56676B; padding-top: 10px; border-top: 3px solid #D3DEDA; }
+        .g-steps li b { width: 22px; height: 22px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 12px; background: #F1F5F3; color: #56676B; flex: none; }
+        .g-steps li.on { color: #1C3238; font-weight: 700; border-top-color: #F2B544; }
+        .g-steps li.on b { background: #F2B544; color: #1C3238; }
+        .g-steps li.done { border-top-color: #1C3238; }
+        .g-steps li.done b { background: #1C3238; color: #fff; }
+        .g-title { font-size: clamp(22px, 3.2vw, 28px); line-height: 1.3; font-weight: 700; color: #17242A; margin: 0; text-wrap: balance; }
+        .g-lead { color: #56676B; font-size: 15px; margin: 8px 0 22px; }
         .g-options { display: grid; gap: 12px; }
-        .g-opt { text-align: left; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 16px; padding: 18px 20px; border-radius: 20px; border: 1px solid #E5E0EC; background: #fff; transition: border-color .2s, background .2s, transform .2s; min-height: 44px; }
-        .g-opt:hover { border-color: #2D2443; background: #F7F5FA; transform: translateY(-1px); }
-        .g-opt strong { font-size: 17px; color: #211D2A; }
-        .g-opt span { grid-column: 1; font-size: 13.5px; color: #6C6579; }
-        .g-opt i { grid-row: 1 / span 2; grid-column: 2; font-style: normal; font-size: 13px; color: #fff; background: #2D2443; border-radius: 999px; padding: 6px 12px; white-space: nowrap; }
+        .g-opt { text-align: left; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 16px; padding: 18px 20px; border-radius: 20px; border: 1px solid #D3DEDA; background: #fff; transition: border-color .2s, background .2s, transform .2s; min-height: 44px; }
+        .g-opt:hover { border-color: #1C3238; background: #F1F5F3; transform: translateY(-1px); }
+        .g-opt strong { font-size: 17px; color: #17242A; }
+        .g-opt span { grid-column: 1; font-size: 13.5px; color: #56676B; }
+        .g-opt i { grid-row: 1 / span 2; grid-column: 2; font-style: normal; font-size: 13px; color: #fff; background: #1C3238; border-radius: 999px; padding: 6px 12px; white-space: nowrap; }
         .g-quiz-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
-        .g-chip { font-size: 12.5px; color: #2D2443; background: #ECE8F4; padding: 4px 12px; border-radius: 999px; }
-        .g-count { font-size: 13px; color: #6C6579; font-variant-numeric: tabular-nums; white-space: nowrap; }
-        .g-bar { height: 6px; background: #F3F0F7; border-radius: 999px; overflow: hidden; margin-bottom: 26px; }
-        .g-bar i { display: block; height: 100%; background: #EE6A55; border-radius: 999px; transition: width .35s ease; }
-        .g-hint { font-size: 13px; color: #6C6579; margin: 0 0 6px; }
+        .g-chip { font-size: 12.5px; color: #1C3238; background: #E1EBE8; padding: 4px 12px; border-radius: 999px; }
+        .g-count { font-size: 13px; color: #56676B; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .g-bar { height: 6px; background: #F1F5F3; border-radius: 999px; overflow: hidden; margin-bottom: 26px; }
+        .g-bar i { display: block; height: 100%; background: #E3A031; border-radius: 999px; transition: width .35s ease; }
+        .g-hint { font-size: 13px; color: #56676B; margin: 0 0 6px; }
         .g-q { min-height: 2.6em; }
         .g-answers { display: grid; gap: 10px; margin: 22px 0 18px; }
-        .g-ans { text-align: left; padding: 14px 18px; min-height: 48px; border-radius: 16px; border: 1px solid #E5E0EC; background: #fff; font-size: 15.5px; color: #211D2A; transition: all .18s; }
-        .g-ans:hover { border-color: #2D2443; background: #F7F5FA; }
-        .g-ans.picked { border-color: #2D2443; background: #2D2443; color: #fff; }
+        .g-ans { text-align: left; padding: 14px 18px; min-height: 48px; border-radius: 16px; border: 1px solid #D3DEDA; background: #fff; font-size: 15.5px; color: #17242A; transition: all .18s; }
+        .g-ans:hover { border-color: #1C3238; background: #F1F5F3; }
+        .g-ans.picked { border-color: #1C3238; background: #1C3238; color: #fff; }
         .g-answers.row { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
         .g-answers.row .g-ans { text-align: center; }
-        .g-link { font-size: 14px; color: #6C6579; padding: 8px 0; min-height: 44px; }
-        .g-link:hover { color: #211D2A; }
+        .g-link { font-size: 14px; color: #56676B; padding: 8px 0; min-height: 44px; }
+        .g-link:hover { color: #17242A; }
         .g-link[disabled] { visibility: hidden; }
-        .g-kicker { font-size: 13px; color: #6C6579; margin: 0 0 6px; }
+        .g-kicker { font-size: 13px; color: #56676B; margin: 0 0 6px; }
         .g-meter { margin: 20px 0 6px; }
         .g-meter-track { height: 10px; border-radius: 999px; background: linear-gradient(90deg, #CFE7D7, #F6E3B0, #F6C2B4, #EE8A78); position: relative; }
-        .g-meter-dot { position: absolute; top: 50%; width: 20px; height: 20px; border-radius: 50%; background: #2D2443; border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.2); transform: translate(-50%, -50%); }
-        .g-meter-lab { display: flex; justify-content: space-between; font-size: 12px; color: #6C6579; margin-top: 8px; }
-        .g-text { font-size: 16px; line-height: 1.8; color: #211D2A; margin: 16px 0 0; }
+        .g-meter-dot { position: absolute; top: 50%; width: 20px; height: 20px; border-radius: 50%; background: #1C3238; border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.2); transform: translate(-50%, -50%); }
+        .g-meter-lab { display: flex; justify-content: space-between; font-size: 12px; color: #56676B; margin-top: 8px; }
+        .g-text { font-size: 16px; line-height: 1.8; color: #17242A; margin: 16px 0 0; }
         .g-traits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; margin-top: 20px; }
-        .g-trait { padding: 16px 18px; border-radius: 18px; background: #F7F5FA; }
-        .g-trait small { display: block; font-size: 12.5px; color: #6C6579; }
-        .g-trait strong { display: block; font-size: 16.5px; color: #2D2443; margin: 2px 0 6px; }
-        .g-trait p { margin: 0; font-size: 14px; line-height: 1.7; color: #3B3546; }
+        .g-trait { padding: 16px 18px; border-radius: 18px; background: #F1F5F3; }
+        .g-trait small { display: block; font-size: 12.5px; color: #56676B; }
+        .g-trait strong { display: block; font-size: 16.5px; color: #1C3238; margin: 2px 0 6px; }
+        .g-trait p { margin: 0; font-size: 14px; line-height: 1.7; color: #34454A; }
         .g-bars { margin-top: 20px; display: grid; gap: 8px; }
         .g-row { display: grid; grid-template-columns: 5.5em 1fr 2em; align-items: center; gap: 10px; font-size: 13.5px; }
-        .g-row div { height: 10px; background: #F3F0F7; border-radius: 999px; overflow: hidden; }
-        .g-row div i { display: block; height: 100%; background: #B9B1C9; border-radius: 999px; }
-        .g-row.top div i { background: #EE6A55; }
-        .g-row.top span:first-child { font-weight: 700; color: #211D2A; }
-        .g-row span:last-child { text-align: right; color: #6C6579; font-variant-numeric: tabular-nums; }
-        .g-step-box { margin-top: 24px; padding: 18px 20px; border-radius: 20px; background: #FDECE8; }
-        .g-step-box small { font-size: 13px; color: #C2483A; font-weight: 700; }
-        .g-step-box p { margin: 6px 0 0; font-size: 15.5px; line-height: 1.75; color: #211D2A; }
-        .g-help { margin-top: 20px; padding: 18px 20px; border-radius: 20px; background: #2D2443; color: #fff; }
+        .g-row div { height: 10px; background: #F1F5F3; border-radius: 999px; overflow: hidden; }
+        .g-row div i { display: block; height: 100%; background: #AEBFBA; border-radius: 999px; }
+        .g-row.top div i { background: #E3A031; }
+        .g-row.top span:first-child { font-weight: 700; color: #17242A; }
+        .g-row span:last-child { text-align: right; color: #56676B; font-variant-numeric: tabular-nums; }
+        .g-step-box { margin-top: 24px; padding: 18px 20px; border-radius: 20px; background: #FCF0D4; }
+        .g-step-box small { font-size: 13px; color: #8A5B0F; font-weight: 700; }
+        .g-step-box p { margin: 6px 0 0; font-size: 15.5px; line-height: 1.75; color: #17242A; }
+        .g-help { margin-top: 20px; padding: 18px 20px; border-radius: 20px; background: #1C3238; color: #fff; }
         .g-help p { margin: 0 0 12px; font-size: 15px; line-height: 1.7; }
         .g-help ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
         .g-help li { background: rgba(255,255,255,.1); border-radius: 14px; padding: 10px 14px; font-size: 13px; color: rgba(255,255,255,.75); }
         .g-help li b { display: block; font-size: 22px; color: #fff; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
         .g-help small { display: block; margin-top: 10px; font-size: 12.5px; color: rgba(255,255,255,.7); }
-        .g-again { margin-top: 28px; padding-top: 22px; border-top: 1px solid #E5E0EC; }
+        .g-again { margin-top: 28px; padding-top: 22px; border-top: 1px solid #D3DEDA; }
         .g-again > p { margin: 0 0 12px; font-weight: 700; font-size: 16px; }
         .g-again-btns { display: flex; flex-wrap: wrap; gap: 10px; }
-        .g-btn { padding: 12px 22px; min-height: 44px; border-radius: 999px; background: #2D2443; color: #fff; font-size: 14.5px; font-weight: 500; transition: background .2s; }
-        .g-btn:hover { background: #1F1831; }
-        .g-btn-ghost { background: #fff; color: #211D2A; border: 1px solid #E5E0EC; }
-        .g-btn-ghost:hover { background: #F3F0F7; }
-        .g-note { margin: 28px 0 0; padding-top: 16px; border-top: 1px dashed #E5E0EC; font-size: 12.5px; color: #6C6579; line-height: 1.7; }
+        .g-btn { padding: 12px 22px; min-height: 44px; border-radius: 999px; background: #1C3238; color: #fff; font-size: 14.5px; font-weight: 500; transition: background .2s; }
+        .g-btn:hover { background: #132328; }
+        .g-btn-ghost { background: #fff; color: #17242A; border: 1px solid #D3DEDA; }
+        .g-btn-ghost:hover { background: #F1F5F3; }
+        .g-note { margin: 28px 0 0; padding-top: 16px; border-top: 1px dashed #D3DEDA; font-size: 12.5px; color: #56676B; line-height: 1.7; }
         @media (max-width: 600px) { .g-answers.row { grid-template-columns: 1fr; } .g-steps li { font-size: 12px; gap: 6px; } .g-opt { grid-template-columns: 1fr; } .g-opt i { grid-row: auto; grid-column: 1; justify-self: start; margin-top: 8px; } }
 
         /* ===== 對話中的測驗 ===== */
         .chat-choices { display: flex; flex-wrap: wrap; gap: 8px; padding-left: 46px; }
         .chat-choices.stacked { flex-direction: column; align-items: flex-start; }
-        .chat-choices button { padding: 10px 16px; min-height: 44px; border-radius: 999px; border: 1px solid #2D2443; background: #fff; color: #2D2443; font-size: 14px; text-align: left; transition: background .18s, color .18s; }
-        .chat-choices button:hover { background: #2D2443; color: #fff; }
+        .chat-choices button { padding: 10px 16px; min-height: 44px; border-radius: 999px; border: 1px solid #1C3238; background: #fff; color: #1C3238; font-size: 14px; text-align: left; transition: background .18s, color .18s; }
+        .chat-choices button:hover { background: #1C3238; color: #fff; }
         .chat-rich .g-kicker { margin: 0 0 6px; }
-        .g-rtitle { font-size: 19px; font-weight: 700; color: #211D2A; margin: 0; }
+        .g-rtitle { font-size: 19px; font-weight: 700; color: #17242A; margin: 0; }
         .chat-rich .g-text { font-size: 15px; margin-top: 12px; }
         .chat-rich .g-traits { margin-top: 4px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
         .chat-rich .g-step-box, .chat-rich .g-help { margin-top: 0; }
         .chat-rich .g-bars { margin-top: 14px; }
         .chat-rich:has(.g-step-box), .chat-rich:has(.g-help) { padding: 0; border: 0; background: transparent; box-shadow: none; }
-        .chat-note { padding: 0 20px 14px; font-size: 11.5px; color: #6C6579; line-height: 1.6; background: #fff; }
+        .chat-note { padding: 0 20px 14px; font-size: 11.5px; color: #56676B; line-height: 1.6; background: #fff; }
         @media (max-width: 600px) { .chat-choices { padding-left: 0; } .chat-choices.stacked button { width: 100%; } }
+
+
+        /* ===== 2026-12 改版：深夜還亮著的服務窗口 ===== */
+        body { font-feature-settings: "palt" 0; letter-spacing: 0.01em; }
+        h1, h2, h3 { letter-spacing: 0.04em; }
+        .font-mono { font-family: "Noto Sans TC", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: 0.03em; }
+        /* 頁首：夜班的窗口，左上角一盞檯燈 */
+        header.night { background:
+            radial-gradient(420px 180px at 12% -30%, rgba(242,181,68,.22), transparent 70%),
+            #1C3238; }
+        .lamp-dot { width: 8px; height: 8px; border-radius: 50%; background: #F2B544; box-shadow: 0 0 0 3px rgba(242,181,68,.18), 0 0 12px 2px rgba(242,181,68,.65); flex: none; }
+        /* 接待模式：總機線路，接通的那條亮燈 */
+        .line-card .mode-status-tag { display: inline-flex; align-items: center; gap: 6px; }
+        .line-card .mode-status-tag::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #B8C6C2; }
+        .line-on .mode-status-tag::before { background: #F2B544; box-shadow: 0 0 0 3px rgba(242,181,68,.2), 0 0 10px rgba(242,181,68,.8); }
+        .line-on p { color: rgba(255,255,255,.72) !important; }
+        .line-card:not(.line-on):hover .mode-status-tag::before { background: #F2B544; }
+        .agent-lamp { box-shadow: 0 0 0 4px rgba(242,181,68,.18); }
+        @media (prefers-reduced-motion: no-preference) {
+            .line-on .mode-status-tag::before { animation: lampOn .5s ease-out; }
+            @keyframes lampOn { 0% { opacity: .2; } 30% { opacity: 1; } 45% { opacity: .5; } 100% { opacity: 1; } }
+        }
 
         /* 自訂對話視窗捲軸 */
         .chat-scroll::-webkit-scrollbar {
@@ -222,7 +245,7 @@
             background: transparent;
         }
         .chat-scroll::-webkit-scrollbar-thumb {
-            background: #D6CFE2;
+            background: #C6D3CF;
             border-radius: 9999px;
         }
     </style>
@@ -230,7 +253,7 @@
 <body class="min-h-screen flex flex-col justify-between selection:bg-deepTealLight selection:text-deepTeal">
 
     <!-- ==================== 頂部深夜總機狀態列與功能切換 ==================== -->
-    <header class="w-full bg-deepTeal text-white sticky top-0 z-30 shadow-[0_8px_24px_-12px_rgba(31,24,49,0.6)]">
+    <header class="night w-full bg-deepTeal text-white sticky top-0 z-30 shadow-[0_10px_28px_-14px_rgba(19,35,40,0.7)]">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 sm:py-4">
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
                 
@@ -239,21 +262,22 @@
                     <div class="flex items-center gap-3">
                         <div>
                             <div class="flex items-center gap-2 flex-wrap">
-                                <h1 class="font-serif text-xl sm:text-2xl font-bold tracking-wide text-white">
+                                <h1 class="text-xl sm:text-[26px] font-black tracking-wider text-white">
                                     人生客服中心
                                 </h1>
                                 <span id="agent-badge" class="font-mono text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-white/80 font-medium">
                                     客服編號 #042
                                 </span>
                             </div>
-                            <p class="text-xs text-white/60 flex items-center gap-1.5 mt-1">
+                            <p class="text-xs text-white/70 flex items-center gap-2 mt-1.5">
+                                <span class="lamp-dot" aria-hidden="true"></span>
                                 <span id="visitor-status-text">深夜值班中，1 人在線</span>
                             </p>
                         </div>
                     </div>
 
                     <!-- 手機版右上角：緊急喘息小抽屜觸發鈕 -->
-                    <button type="button" onclick="toggleRespiteDrawer()" class="md:hidden px-3.5 py-2 rounded-full bg-warmAmber hover:bg-[#DA5843] text-xs font-medium text-white flex items-center gap-1 active:scale-95 transition-all">
+                    <button type="button" onclick="toggleRespiteDrawer()" class="md:hidden px-3.5 py-2 rounded-full bg-warmAmber hover:bg-warmAmberHover text-xs font-bold text-deepTeal flex items-center gap-1 active:scale-95 transition-all">
                         <span>放空30秒</span>
                     </button>
                 </div>
@@ -271,7 +295,7 @@
                     </nav>
 
                     <!-- 電腦版：緊急喘息按鈕抽屜 -->
-                    <button type="button" onclick="toggleRespiteDrawer()" class="hidden md:flex px-4 py-2 rounded-full bg-warmAmber hover:bg-[#DA5843] text-xs font-medium text-white items-center gap-1.5 transition-all active:scale-95 shrink-0">
+                    <button type="button" onclick="toggleRespiteDrawer()" class="hidden md:flex px-4 py-2 rounded-full bg-warmAmber hover:bg-warmAmberHover text-xs font-bold text-deepTeal items-center gap-1.5 transition-all active:scale-95 shrink-0">
                         <span>放空 30 秒</span>
                     </button>
                 </div>
@@ -279,7 +303,7 @@
         </div>
 
         <!-- ==================== 頂部展開式小抽屜：客服小工具・緊急喘息按鈕 ==================== -->
-        <div id="respite-drawer" class="hidden bg-[#F7F5FA] text-ink border-b border-khakiBorder">
+        <div id="respite-drawer" class="hidden bg-[#F1F5F3] text-ink border-b border-khakiBorder">
             <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     
@@ -322,7 +346,7 @@
                             </div>
                         </div>
                         <div class="flex items-center justify-between gap-2 mt-3">
-                            <button type="button" onclick="drawExemptionCard()" class="px-4 py-2 rounded-lg bg-warmAmber hover:bg-[#DA5843] text-white text-xs font-medium transition-all active:scale-95">
+                            <button type="button" onclick="drawExemptionCard()" class="px-4 py-2 rounded-lg bg-warmAmber hover:bg-warmAmberHover text-deepTeal font-bold text-xs transition-all active:scale-95">
                                 重抽今日免責聲明
                             </button>
                             <button type="button" id="copy-exemption-btn" onclick="copyExemptionCard()" class="px-3 py-2 rounded-lg bg-paperSub hover:bg-khakiBorder/50 border border-khakiBorder text-xs text-ink transition-all active:scale-95">
@@ -356,10 +380,10 @@
 
                 <div class="grid grid-cols-3 gap-2 sm:gap-3">
                     <!-- 模式 1：純躺平模式 -->
-                    <button type="button" id="mode-card-lieflat" onclick="setReceptionMode('lieflat')" class="text-left p-3 sm:p-4 rounded-2xl border border-deepTeal bg-deepTealLight ring-1 ring-deepTeal transition-all relative">
+                    <button type="button" id="mode-card-lieflat" onclick="setReceptionMode('lieflat')" class="line-card line-on text-left p-3 sm:p-4 rounded-2xl border border-deepTeal bg-deepTeal transition-all relative">
                         <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1 sm:mb-1">
-                            <span class="font-bold text-[13px] sm:text-sm whitespace-nowrap text-deepTeal">純躺平模式</span>
-                            <span class="mode-status-tag text-[11px] px-2 py-0.5 rounded-full bg-deepTeal text-white">值班中</span>
+                            <span class="font-bold text-[13px] sm:text-sm whitespace-nowrap text-white">純躺平模式</span>
+                            <span class="mode-status-tag text-[11px] font-medium text-warmAmber">值班中</span>
                         </div>
                         <p class="hidden sm:block text-xs text-inkMuted leading-relaxed">
                             不講道理、不給建議，只陪你當一顆安靜的馬鈴薯，附核准躺平證明。
@@ -367,10 +391,10 @@
                     </button>
 
                     <!-- 模式 2：溫柔接住模式 -->
-                    <button type="button" id="mode-card-comfort" onclick="setReceptionMode('comfort')" class="text-left p-3 sm:p-4 rounded-2xl border border-khakiBorder bg-paper hover:border-deepTeal/40 hover:bg-paperSub transition-all relative">
+                    <button type="button" id="mode-card-comfort" onclick="setReceptionMode('comfort')" class="line-card text-left p-3 sm:p-4 rounded-2xl border border-khakiBorder bg-paper hover:border-deepTeal/40 transition-all relative">
                         <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1 sm:mb-1">
                             <span class="font-bold text-[13px] sm:text-sm whitespace-nowrap text-ink">溫柔接住模式</span>
-                            <span class="mode-status-tag text-[11px] px-2 py-0.5 rounded-full bg-paperSub text-inkMuted">切換</span>
+                            <span class="mode-status-tag text-[11px] text-inkMuted">切換</span>
                         </div>
                         <p class="hidden sm:block text-xs text-inkMuted leading-relaxed">
                             不強迫振作，承認這件事真的很累、很煩，給予務實且溫暖的共感陪伴。
@@ -378,10 +402,10 @@
                     </button>
 
                     <!-- 模式 3：安靜旁聽模式 -->
-                    <button type="button" id="mode-card-listen" onclick="setReceptionMode('listen')" class="text-left p-3 sm:p-4 rounded-2xl border border-khakiBorder bg-paper hover:border-deepTeal/40 hover:bg-paperSub transition-all relative">
+                    <button type="button" id="mode-card-listen" onclick="setReceptionMode('listen')" class="line-card text-left p-3 sm:p-4 rounded-2xl border border-khakiBorder bg-paper hover:border-deepTeal/40 transition-all relative">
                         <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1 sm:mb-1">
                             <span class="font-bold text-[13px] sm:text-sm whitespace-nowrap text-ink">安靜旁聽模式</span>
-                            <span class="mode-status-tag text-[11px] px-2 py-0.5 rounded-full bg-paperSub text-inkMuted">切換</span>
+                            <span class="mode-status-tag text-[11px] text-inkMuted">切換</span>
                         </div>
                         <p class="hidden sm:block text-xs text-inkMuted leading-relaxed">
                             客服只負責點頭、遞熱茶與安靜傾聽，回應簡短溫暖，不打擾你的思緒。
@@ -394,7 +418,7 @@
                     <div class="flex items-center gap-2 text-xs text-inkMuted">
                         <span class="hidden sm:inline">純躺平模式專屬服務：無需理由，可直接請值班人員蓋章核發今日免努力證明。</span>
                     </div>
-                    <button type="button" onclick="openLieFlatCertModal()" class="px-4 py-2.5 rounded-full bg-warmAmber hover:bg-[#DA5843] text-white text-xs font-medium shadow-2xs transition-all active:scale-95 shrink-0">
+                    <button type="button" onclick="openLieFlatCertModal()" class="px-4 py-2.5 rounded-full bg-warmAmber hover:bg-warmAmberHover text-deepTeal font-bold text-xs shadow-2xs transition-all active:scale-95 shrink-0">
                         一鍵核准今日躺平證明書
                     </button>
                 </div>
@@ -406,8 +430,7 @@
                 <div class="px-4 sm:px-6 py-3.5 bg-paper border-b border-khakiBorder flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
                         <span class="font-mono text-xs font-semibold text-deepTeal" id="session-ticket-no">進線單號 #CS-2026-809</span>
-                        <span class="text-inkMuted/40">·</span>
-                        <span class="text-xs text-inkMuted" id="session-start-time">已接通專線</span>
+                                                <span class="text-xs text-inkMuted" id="session-start-time">已接通專線</span>
                     </div>
                     <button type="button" onclick="openClosingSummaryModal()" class="px-3.5 py-1.5 rounded-full bg-paper hover:bg-deepTeal hover:text-paper border border-khakiBorder text-xs font-medium text-ink transition-all active:scale-95">
                         結束本次進線
@@ -415,12 +438,12 @@
                 </div>
 
                 <!-- 對話訊息流區域 -->
-                <div id="chat-messages" class="chat-scroll p-4 sm:p-6 space-y-5 min-h-[340px] max-h-[56vh] sm:max-h-[520px] overflow-y-auto bg-[#FAF9FC]">
+                <div id="chat-messages" class="chat-scroll p-4 sm:p-6 space-y-5 min-h-[340px] max-h-[56vh] sm:max-h-[520px] overflow-y-auto bg-[#F7F9F8]">
                     <!-- 初始值班人員歡迎訊息（由 JS 初始化填入） -->
                 </div>
 
                 <!-- 正在輸入中提示條 -->
-                <div id="typing-indicator" class="hidden px-5 py-2 bg-[#FAF9FC] text-xs text-inkMuted flex items-center gap-2">
+                <div id="typing-indicator" class="hidden px-5 py-2 bg-[#F7F9F8] text-xs text-inkMuted flex items-center gap-2">
                     <span id="typing-agent-no" class="font-mono text-deepTeal font-medium">#042</span>
                     <span>值班人員正在輸入中</span>
                     <span class="inline-flex gap-1">
@@ -433,7 +456,7 @@
                 <!-- 快速心情情境按鈕列 -->
                 <div class="px-4 sm:px-6 pt-3 pb-1 bg-paper border-t border-khakiBorder">
                     <div class="flex gap-2 overflow-x-auto pb-2 -mx-1 px-1">
-                        <button type="button" onclick="if(!isAgentTyping){quiz=null;appendUserMessage('我想做個小測驗，找找方向');agentSay(['好，你現在比較接近哪一種？']).then(()=>offerDirections());}" class="shrink-0 px-3.5 py-2 rounded-full bg-warmAmberLight hover:bg-[#FBDDD6] text-xs text-[#C2483A] font-medium transition-all active:scale-95">
+                        <button type="button" onclick="if(!isAgentTyping){quiz=null;appendUserMessage('我想做個小測驗，找找方向');agentSay(['好，你現在比較接近哪一種？']).then(()=>offerDirections());}" class="shrink-0 px-3.5 py-2 rounded-full bg-warmAmberLight hover:bg-[#F8E3B4] text-xs text-[#8A5B0F] font-medium transition-all active:scale-95">
                             做個小測驗找方向
                         </button>
                         <button type="button" onclick="sendQuickScenario('今天只想當一顆石頭')" class="shrink-0 px-3.5 py-2 rounded-full bg-paperSub hover:bg-deepTealLight text-xs text-ink transition-all active:scale-95">
@@ -521,7 +544,7 @@
                             placeholder="寫下今天不想忍耐的碎念、小小的喘息，或留給陌生人的一句暖話（限 140 字）…"
                             class="flex-1 rounded-2xl bg-paper border border-khakiBorder focus:border-deepTeal focus:bg-white focus:outline-none p-3 text-sm text-ink placeholder-inkMuted/70 resize-none"
                         ></textarea>
-                        <button type="submit" class="px-5 py-3 rounded-2xl bg-warmAmber hover:bg-[#DA5843] text-white text-xs sm:text-sm font-medium shadow-xs transition-all active:scale-95 shrink-0">
+                        <button type="submit" class="px-5 py-3 rounded-2xl bg-warmAmber hover:bg-warmAmberHover text-deepTeal font-bold text-xs sm:text-sm shadow-xs transition-all active:scale-95 shrink-0">
                             貼上布告欄
                         </button>
                     </div>
@@ -885,10 +908,10 @@
             const wrapper = document.createElement('div');
             wrapper.className = 'flex items-start gap-2.5 bubble-in';
             wrapper.innerHTML = `
-                <div class="w-9 h-9 rounded-full bg-warmAmberLight flex items-center justify-center text-[#C2483A] font-serif text-sm font-bold shrink-0 mt-0.5">客</div>
+                <div class="w-9 h-9 rounded-full bg-warmAmber flex items-center justify-center text-deepTeal text-sm font-bold agent-lamp shrink-0 mt-0.5">客</div>
                 <div class="flex flex-col items-start max-w-[88%] sm:max-w-[80%] w-full">
                     <div class="rounded-3xl rounded-tl-md bg-paper border border-khakiBorder px-4 py-3.5 text-ink leading-relaxed shadow-2xs break-words agent-msg-body chat-rich w-full">${html}</div>
-                    <span class="font-mono text-[10px] text-inkMuted mt-1 ml-1">值班人員 #${AGENT_NO} · ${getFormattedTimeNow()}</span>
+                    <span class="font-mono text-[10px] text-inkMuted mt-1 ml-1">值班人員 #${AGENT_NO}　${getFormattedTimeNow()}</span>
                 </div>`;
             container.appendChild(wrapper);
             container.scrollTop = container.scrollHeight;
@@ -1253,14 +1276,14 @@
                 const tagSpan = card.querySelector('.mode-status-tag');
 
                 if (m === mode) {
-                    card.className = 'text-left p-3 sm:p-4 rounded-2xl border border-deepTeal bg-deepTealLight ring-1 ring-deepTeal transition-all relative';
-                    titleSpan.className = 'font-bold text-[13px] sm:text-sm whitespace-nowrap text-deepTeal flex items-center gap-1.5';
-                    tagSpan.className = 'mode-status-tag text-[11px] px-2 py-0.5 rounded-full bg-deepTeal text-white';
+                    card.className = 'line-card line-on text-left p-3 sm:p-4 rounded-2xl border border-deepTeal bg-deepTeal transition-all relative';
+                    titleSpan.className = 'font-bold text-[13px] sm:text-sm whitespace-nowrap text-white flex items-center gap-1.5';
+                    tagSpan.className = 'mode-status-tag text-[11px] font-medium text-warmAmber';
                     tagSpan.textContent = '值班中';
                 } else {
-                    card.className = 'text-left p-3 sm:p-4 rounded-2xl border border-khakiBorder bg-paper hover:border-deepTeal/40 hover:bg-paperSub transition-all relative';
+                    card.className = 'line-card text-left p-3 sm:p-4 rounded-2xl border border-khakiBorder bg-paper hover:border-deepTeal/40 transition-all relative';
                     titleSpan.className = 'font-bold text-[13px] sm:text-sm whitespace-nowrap text-ink flex items-center gap-1.5';
-                    tagSpan.className = 'mode-status-tag text-[11px] px-2 py-0.5 rounded-full bg-paperSub text-inkMuted';
+                    tagSpan.className = 'mode-status-tag text-[11px] text-inkMuted';
                     tagSpan.textContent = '切換';
                 }
             });
@@ -1301,7 +1324,7 @@
 
             const time = document.createElement('span');
             time.className = 'font-mono text-[10px] text-inkMuted mt-1 mr-1';
-            time.textContent = `你 · ${getFormattedTimeNow()}`;
+            time.textContent = `你　${getFormattedTimeNow()}`;
 
             wrapper.appendChild(bubble);
             wrapper.appendChild(time);
@@ -1315,10 +1338,10 @@
             wrapper.className = `flex items-start gap-2.5 ${animate ? 'bubble-in' : ''}`;
 
             wrapper.innerHTML = `
-                <div class="w-9 h-9 rounded-full bg-warmAmberLight flex items-center justify-center text-[#C2483A] font-serif text-sm font-bold shrink-0 mt-0.5">客</div>
+                <div class="w-9 h-9 rounded-full bg-warmAmber flex items-center justify-center text-deepTeal text-sm font-bold agent-lamp shrink-0 mt-0.5">客</div>
                 <div class="flex flex-col items-start max-w-[85%] sm:max-w-[78%]">
                     <div class="rounded-3xl rounded-tl-md bg-paper border border-khakiBorder px-4 py-3 text-ink leading-relaxed shadow-2xs whitespace-pre-wrap break-words agent-msg-body"></div>
-                    <span class="font-mono text-[10px] text-inkMuted mt-1 ml-1">值班人員 #${AGENT_NO} · ${getFormattedTimeNow()}</span>
+                    <span class="font-mono text-[10px] text-inkMuted mt-1 ml-1">值班人員 #${AGENT_NO}　${getFormattedTimeNow()}</span>
                 </div>
             `;
             wrapper.querySelector('.agent-msg-body').textContent = text;
@@ -1818,7 +1841,7 @@
 
             filtered.forEach(note => {
                 const card = document.createElement('article');
-                card.className = `cs-note ${note.color} rounded-3xl p-5 border border-black/[0.04] flex flex-col justify-between relative`;
+                card.className = `cs-note ${note.color} rounded-md p-5 border border-black/[0.05] flex flex-col justify-between relative`;
 
                 // 頂部圖釘裝飾 SVG
                 const pinHTML = `
