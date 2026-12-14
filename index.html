@@ -548,6 +548,7 @@
                             貼上布告欄
                         </button>
                     </div>
+                    <p class="text-[11px] text-inkMuted leading-relaxed">請勿留下真實姓名、電話、地址、帳號等個人資料。紙條 30 天後會自動下架；看到不舒服的內容可以按「檢舉」。</p>
                 </form>
             </div>
 
@@ -571,6 +572,8 @@
                     </button>
                 </div>
             </div>
+
+            <p id="wall-notice" role="status" class="hidden text-xs text-deepTeal bg-deepTealLight rounded-xl px-4 py-2.5"></p>
 
             <!-- 便利貼網格牆 -->
             <div id="pantry-notes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -1589,6 +1592,10 @@
         const NOTE_ROTATES = ['-rotate-1', 'rotate-1'];
         const NOTE_TAGS = ['#純吐苦水', '#今日躺平宣言', '#微光打氣', '#路過留個言'];
         const STICKER_TYPES = ['tea', 'pat', 'lie'];
+        const NOTE_TTL_MS = 30 * 24 * 60 * 60 * 1000; // 紙條 30 天後下架
+        const REPORT_HIDE_COUNT = 3;                  // 3 位不同訪客檢舉就對所有人隱藏
+        const MAX_MY_REPORTS = 200;
+        const STORAGE_HIDDEN_KEY = 'life_cs_pantry_hidden_v1';
         let pantryDb = null;
         let myUid = null;
         let seedNotes = null;
@@ -1596,6 +1603,14 @@
         let stickerDocs = {};
         let noteWriteChain = Promise.resolve();
         let stickerWriteChain = Promise.resolve();
+        let reportDocs = {};   // reports/<訪客id>：{ uid, hidden: { noteId: true } }
+        let reportWriteChain = Promise.resolve();
+        let localHidden = {};  // 本機模式：自己檢舉過的紙條
+        let prunedOnce = false;
+
+        function isExpired(n) {
+            return !!n.timestamp && Date.now() - Date.parse(n.timestamp) > NOTE_TTL_MS;
+        }
 
         function snapDocId(d, data) {
             if (d && d.id) return String(d.id);
@@ -1626,6 +1641,7 @@
                     });
                     seedNotes = seed;
                     pantryDocs = docs;
+                    pruneMyExpiredNotes();
                     rebuildSharedWall();
                 });
                 db.collection('stickers').onSnapshot(snap => {
@@ -1636,6 +1652,16 @@
                         if (id && data.liked && typeof data.liked === 'object') docs[id] = data.liked;
                     });
                     stickerDocs = docs;
+                    rebuildSharedWall();
+                });
+                db.collection('reports').onSnapshot(snap => {
+                    const docs = {};
+                    snap.forEach(d => {
+                        const data = d.data() || {};
+                        const id = snapDocId(d, data);
+                        if (id && data.hidden && typeof data.hidden === 'object') docs[id] = data.hidden;
+                    });
+                    reportDocs = docs;
                     rebuildSharedWall();
                 });
             } catch (err) {
@@ -1652,6 +1678,7 @@
             const content = String(n.content || '').trim().slice(0, MAX_NOTE_LEN);
             if (!content) return null;
             const ts = typeof n.timestamp === 'string' && !isNaN(Date.parse(n.timestamp)) ? n.timestamp : null;
+            if (!isSeed && (!ts || Date.now() - Date.parse(ts) > NOTE_TTL_MS)) return null;
             return {
                 id,
                 alias: String(n.alias || '#000 路過的人').slice(0, 30),
@@ -1673,15 +1700,25 @@
             });
             userLikedMap = { ...(stickerDocs[myUid] || {}) };
 
+            const reportCounts = {};
+            Object.values(reportDocs).forEach(hidden => {
+                Object.keys(hidden).forEach(k => { if (hidden[k] === true) reportCounts[k] = (reportCounts[k] || 0) + 1; });
+            });
+            const myHidden = reportDocs[myUid] || {};
+            const isHidden = id => myHidden[id] === true || (reportCounts[id] || 0) >= REPORT_HIDE_COUNT;
+
             const fresh = [];
-            Object.values(pantryDocs).forEach(list => {
-                list.slice(0, MAX_MY_NOTES).forEach(n => { const c = cleanNote(n, false); if (c) fresh.push(c); });
+            Object.entries(pantryDocs).forEach(([owner, list]) => {
+                list.slice(0, MAX_MY_NOTES).forEach(n => {
+                    const c = cleanNote(n, false);
+                    if (c) { c.mine = owner === myUid; fresh.push(c); }
+                });
             });
             fresh.sort((a, b) => Date.parse(b.timestamp || '') - Date.parse(a.timestamp || '') || 0);
             const seeds = (seedNotes || defaultPantryNotes).map(n => cleanNote(n, true)).filter(Boolean);
 
             const seen = new Set();
-            pantryNotes = [...fresh, ...seeds].filter(n => !seen.has(n.id) && seen.add(n.id)).map(n => {
+            pantryNotes = [...fresh, ...seeds].filter(n => !isHidden(n.id) && !seen.has(n.id) && seen.add(n.id)).map(n => {
                 const base = n.base;
                 delete n.base;
                 n.reactions = {};
@@ -1695,7 +1732,7 @@
 
         function postSharedNote(note) {
             const stored = { id: note.id, alias: note.alias, tag: note.tag, content: note.content, timestamp: note.timestamp, color: note.color, rotate: note.rotate };
-            pantryDocs[myUid] = [stored, ...(pantryDocs[myUid] || [])].slice(0, MAX_MY_NOTES);
+            pantryDocs[myUid] = [stored, ...(pantryDocs[myUid] || []).filter(n => !isExpired(n))].slice(0, MAX_MY_NOTES);
             rebuildSharedWall();
             const ref = pantryDb.collection('pantry').doc(myUid);
             noteWriteChain = noteWriteChain
@@ -1707,6 +1744,71 @@
                     const input = document.getElementById('new-note-input');
                     if (input && !input.value) input.value = stored.content;
                 });
+        }
+
+        function saveMyNotes() {
+            const ref = pantryDb.collection('pantry').doc(myUid);
+            noteWriteChain = noteWriteChain
+                .then(() => ref.set({ uid: myUid, notes: pantryDocs[myUid] || [] }))
+                .catch(err => console.warn('紙條沒有更新', err));
+        }
+
+        // 自己的過期紙條：載入時從資料庫移除一次
+        function pruneMyExpiredNotes() {
+            if (prunedOnce || !pantryDb || !myUid) return;
+            prunedOnce = true;
+            const mine = pantryDocs[myUid] || [];
+            const kept = mine.filter(n => !isExpired(n));
+            if (kept.length === mine.length) return;
+            pantryDocs[myUid] = kept;
+            saveMyNotes();
+        }
+
+        // 撤回自己的紙條
+        function retractNote(noteId) {
+            if (pantryDb) {
+                pantryDocs[myUid] = (pantryDocs[myUid] || []).filter(n => n.id !== noteId);
+                rebuildSharedWall();
+                saveMyNotes();
+            } else {
+                pantryNotes = pantryNotes.filter(n => n.id !== noteId);
+                savePantryState();
+                renderPantryNotes();
+            }
+            showWallNotice('紙條已撤回。');
+        }
+
+        // 檢舉：先對自己隱藏；共用模式下累積 3 位訪客檢舉就對所有人隱藏
+        function reportNote(noteId) {
+            if (pantryDb) {
+                const hidden = { ...(reportDocs[myUid] || {}) };
+                hidden[noteId] = true;
+                const keys = Object.keys(hidden);
+                if (keys.length > MAX_MY_REPORTS) keys.slice(0, keys.length - MAX_MY_REPORTS).forEach(k => delete hidden[k]);
+                reportDocs[myUid] = hidden;
+                rebuildSharedWall();
+                const ref = pantryDb.collection('reports').doc(myUid);
+                reportWriteChain = reportWriteChain
+                    .then(() => ref.set({ uid: myUid, hidden: reportDocs[myUid] || {} }))
+                    .catch(err => console.warn('檢舉沒有送出', err));
+                showWallNotice(`謝謝你。這張紙條已經從你的牆上拿下，累積 ${REPORT_HIDE_COUNT} 位訪客檢舉會對所有人隱藏。`);
+            } else {
+                localHidden[noteId] = true;
+                try { localStorage.setItem(STORAGE_HIDDEN_KEY, JSON.stringify(localHidden)); } catch (e) {}
+                pantryNotes = pantryNotes.filter(n => n.id !== noteId);
+                renderPantryNotes();
+                showWallNotice('謝謝你。這張紙條已經從你的牆上拿下。');
+            }
+        }
+
+        let wallNoticeTimer = null;
+        function showWallNotice(text) {
+            const el = document.getElementById('wall-notice');
+            if (!el) return;
+            el.textContent = text;
+            el.classList.remove('hidden');
+            clearTimeout(wallNoticeTimer);
+            wallNoticeTimer = setTimeout(() => el.classList.add('hidden'), 5000);
         }
 
         function toggleSharedSticker(key, noteId, type) {
@@ -1728,6 +1830,10 @@
                 const savedLikes = localStorage.getItem(STORAGE_LIKED_KEY);
                 pantryNotes = savedNotes ? JSON.parse(savedNotes) : [...defaultPantryNotes];
                 userLikedMap = savedLikes ? JSON.parse(savedLikes) : {};
+                const savedHidden = localStorage.getItem(STORAGE_HIDDEN_KEY);
+                localHidden = savedHidden ? JSON.parse(savedHidden) || {} : {};
+                pantryNotes = pantryNotes.filter(n => n && !localHidden[n.id] && !isExpired(n));
+                pantryNotes.forEach(n => { if (/^n[0-9a-z]+$/.test(n.id)) n.mine = true; });
             } catch (err) {
                 pantryNotes = [...defaultPantryNotes];
                 userLikedMap = {};
@@ -1791,7 +1897,8 @@
                 timestamp: nowTs.toISOString(),
                 color: colors[Math.floor(Math.random() * colors.length)],
                 rotate: rotates[Math.floor(Math.random() * rotates.length)],
-                reactions: { tea: 0, pat: 0, lie: 0 }
+                reactions: { tea: 0, pat: 0, lie: 0 },
+                mine: true
             };
 
             input.value = '';
@@ -1892,8 +1999,9 @@
                         ${tagBadgeHTML}
                         ${bodyHTML}
                     </div>
-                    <div class="pt-3 border-t border-black/5 flex flex-wrap gap-1.5">
+                    <div class="pt-3 border-t border-black/5 flex flex-wrap items-center gap-1.5">
                         ${footerButtons}
+                        <button type="button" onclick="${note.mine ? 'retractNote' : 'reportNote'}('${note.id}')" class="ml-auto px-2 py-1.5 text-[11px] text-inkMuted hover:text-ink underline underline-offset-2">${note.mine ? '撤回' : '檢舉'}</button>
                     </div>
                 `;
                 grid.appendChild(card);
@@ -2047,24 +2155,33 @@
 
         /* =====================================================================
            訪客在線人數追蹤（使用 artifact db 心跳機制）
-           每位訪客每20秒更新一次心跳，40秒未更新視為離線
+           visitors/<訪客id>：{ ts }，每人只能寫自己那一份（資料庫規則限制），
+           所以人數最多等於訪客數，不會被灌爆。每20秒更新一次心跳，
+           40秒未更新視為離線；時間戳記不合理（未來時間）的一律不算。
+           離開頁面時刪除自己的心跳。
            ===================================================================== */
-        const VISITOR_ID = 'v_' + Math.random().toString(36).slice(2, 10);
         const VISITOR_TTL = 40000; // 40秒無心跳視為離線
         let visitorHeartbeatTimer = null;
         let dbHandle = null;
+        let visitorUid = null;
 
         async function initVisitorTracking() {
             try {
-                dbHandle = await claude.use('db');
-                if (!dbHandle) return;
+                const db = await claude.use('db');
+                const user = await claude.use('user');
+                if (!db || !user) return;
+                const uid = await user.id();
+                if (!uid) return;
+                dbHandle = db;
+                visitorUid = String(uid);
                 // 訂閱 visitors 集合，即時反映人數變化
                 dbHandle.collection('visitors').onSnapshot(snap => {
                     const now = Date.now();
                     let count = 0;
                     snap.forEach(docSnap => {
                         const d = docSnap.data();
-                        if (d && d.ts && (now - d.ts) < VISITOR_TTL) count++;
+                        const ts = d && Number(d.ts);
+                        if (ts && now - ts < VISITOR_TTL && ts - now < VISITOR_TTL) count++;
                     });
                     count = Math.max(1, count);
                     const el = document.getElementById('visitor-status-text');
@@ -2077,17 +2194,17 @@
                 // 立即寫入心跳
                 await doHeartbeat();
                 visitorHeartbeatTimer = setInterval(doHeartbeat, 20000);
-                window.addEventListener('beforeunload', () => {
+                window.addEventListener('pagehide', () => {
                     clearInterval(visitorHeartbeatTimer);
-                    try { dbHandle.collection('visitors').doc(VISITOR_ID).delete(); } catch(e) {}
+                    try { dbHandle.collection('visitors').doc(visitorUid).delete(); } catch(e) {}
                 });
             } catch(e) {}
         }
 
         async function doHeartbeat() {
-            if (!dbHandle) return;
+            if (!dbHandle || !visitorUid) return;
             try {
-                await dbHandle.collection('visitors').doc(VISITOR_ID).set({ ts: Date.now() });
+                await dbHandle.collection('visitors').doc(visitorUid).set({ uid: visitorUid, ts: Date.now() });
             } catch(e) {}
         }
 
